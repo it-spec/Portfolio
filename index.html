@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шарук Алексей Андреевич — Специалист по информационным системам в экономике</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        graphite: {
+                            950: '#121216',
+                            900: '#17171c',
+                            850: '#1f1f26',
+                            800: '#272730',
+                            700: '#383845',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Базовые стили и гарантированное оформление для светлой и тёмной тем */
+        :root {
+            --bg-page: #0e0d14;
+            --bg-gradient: linear-gradient(135deg, #140c15 0%, #0e0d14 48%, #0e0d17 100%);
+            --bg-surface: #1f1f26;
+            --bg-muted: #17171c;
+            --text-main: #eceaf5;
+            --text-secondary: #a5a1b8;
+            --border-subtle: #272730;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+        }
+
+        html[data-theme="light"],
+        html:not(.dark)[data-theme="light"] {
+            --bg-page: #f4f6f9;
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f4f6f9 48%, #eef2f8 100%);
+            --bg-surface: #ffffff;
+            --bg-muted: #eef2f6;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --border-subtle: #e5e7eb;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-soft: #e0f2fe;
+        }
+
+        html.dark,
+        html[data-theme="dark"] {
+            --bg-page: #0e0d14;
+            --bg-gradient: linear-gradient(135deg, #140c15 0%, #0e0d14 48%, #0e0d17 100%);
+            --bg-surface: #1f1f26;
+            --bg-muted: #17171c;
+            --text-main: #eceaf5;
+            --text-secondary: #a5a1b8;
+            --border-subtle: #272730;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            scroll-behavior: auto !important;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-page);
+            background: var(--bg-page);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html, body {
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .surface-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            box-shadow: 0 6px 24px -8px rgba(15, 23, 42, 0.08);
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        html.dark .surface-card {
+            box-shadow: 0 8px 26px -10px rgba(0, 0, 0, 0.45);
+        }
+
+        .section-muted {
+            background-color: var(--bg-muted);
+            transition: background-color 0.25s ease;
+        }
+
+        .section-light {
+            background-color: var(--bg-surface);
+            transition: background-color 0.25s ease;
+        }
+
+        .text-muted {
+            color: var(--text-secondary);
+        }
+
+        .accent-text {
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            background-color: #0284c7;
+            color: #ffffff;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0369a1;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 0.9rem;
+            border-radius: 0.75rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-top:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Подчёркивание пунктов меню при наведении */
+        .nav-link-underline {
+            position: relative;
+            padding-bottom: 0.2rem;
+        }
+
+        .nav-link-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.22s ease;
+        }
+
+        .nav-link-underline:hover::after,
+        .nav-link-underline:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        /* Вертикальная кнопка «Листай ниже» в правом нижнем углу в одну строку (сначала стрелка, затем текст) */
+        .vertical-scroll-cue {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            white-space: nowrap;
+            letter-spacing: 0.16em;
+        }
+
+        /* Плавное растворение нижнего края безрамочного портрета */
+        .hero-portrait-mask {
+            -webkit-mask-image: linear-gradient(to bottom, #000 78%, rgba(0, 0, 0, 0) 100%);
+            mask-image: linear-gradient(to bottom, #000 78%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        /* Мягкая адаптивная подложка за портретом для светлой и тёмной тем */
+        .hero-portrait-backdrop {
+            background: radial-gradient(circle at 60% 42%, rgba(14, 165, 233, 0.16) 0%, rgba(2, 132, 199, 0.05) 52%, transparent 76%);
+        }
+
+        html.dark .hero-portrait-backdrop {
+            background: radial-gradient(circle at 60% 42%, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.07) 52%, transparent 76%);
+        }
+
+        /* Таймлайн опыта работы: старт строго по центру первого маркера (top-5 = 20px + радиус 12px = 32px) */
+        .timeline-line {
+            position: absolute;
+            left: 11px;
+            top: 32px;
+            height: calc(100% - 64px);
+            width: 2px;
+            background: linear-gradient(to bottom, #0284c7, #38bdf8, rgba(56, 189, 248, 0.35));
+            pointer-events: none;
+        }
+
+        /* Неблокирующий фиксированный холст для падающего снега */
+        #snow {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Декоративный фоновый слой с мягкими градиентными пятнами и тонкой фактурой зерна */
+        .bg-decor {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-decor .blob,
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .62;
+            will-change: transform, opacity;
+            transition: opacity 0.35s ease, background 0.35s ease;
+        }
+
+        .bg-decor .blob-a,
+        .blob-a {
+            width: 52vw;
+            height: 52vw;
+            top: -18vw;
+            left: -12vw;
+            background: radial-gradient(circle, rgba(150, 35, 75, .42), transparent 68%);
+        }
+
+        .bg-decor .blob-b,
+        .blob-b {
+            width: 46vw;
+            height: 46vw;
+            top: 6vw;
+            right: -14vw;
+            background: radial-gradient(circle, rgba(110, 50, 210, .34), transparent 68%);
+        }
+
+        .bg-decor .blob-c,
+        .blob-c {
+            width: 60vw;
+            height: 46vw;
+            bottom: -22vw;
+            left: 22vw;
+            background: radial-gradient(circle, rgba(120, 40, 200, .22), transparent 70%);
+        }
+
+        html[data-theme="light"] .bg-decor .blob-a,
+        html[data-theme="light"] .blob-a {
+            background: radial-gradient(circle, rgba(2, 132, 199, 0.22), transparent 68%);
+        }
+
+        html[data-theme="light"] .bg-decor .blob-b,
+        html[data-theme="light"] .blob-b {
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.16), transparent 68%);
+        }
+
+        html[data-theme="light"] .bg-decor .blob-c,
+        html[data-theme="light"] .blob-c {
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 70%);
+        }
+
+        .bg-decor .grain,
+        .grain {
+            position: absolute;
+            inset: 0;
+            opacity: .28;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+        }
+
+        main, header, footer {
+            position: relative;
+            z-index: 20;
+        }
+
+        @media print {
+            #snow,
+            .bg-decor,
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+            }
+            .surface-card {
+                box-shadow: none !important;
+                border: 1px solid #d1d5db !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+    <div class="bg-decor" aria-hidden="true">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+        <span class="grain"></span>
+    </div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <!-- Первый экран высотой под размер экрана (включая узкое нефиксированное меню h-12) -->
+    <div id="top" class="min-h-[100dvh] lg:h-[100dvh] flex flex-col relative z-20 section-light border-b border-[var(--border-subtle)]">
+        <header class="relative z-30 h-12 shrink-0 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 backdrop-blur-md">
+            <div class="max-w-6xl h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+                <!-- Навигация на десктопе: строго в одну строку без переносов и сдвига -->
+                <nav aria-label="Primary navigation" class="hidden md:flex items-center justify-center gap-4 lg:gap-6 text-xs lg:text-sm font-medium whitespace-nowrap">
+                    <a href="#directions" data-i18n="nav.competencies" class="nav-link-underline shrink-0 hover:text-[var(--accent)] transition-colors">Направления</a>
+                    <a href="#experience" data-i18n="nav.experience" class="nav-link-underline shrink-0 hover:text-[var(--accent)] transition-colors">Опыт</a>
+                    <a href="#projects" data-i18n="nav.projects" class="nav-link-underline shrink-0 hover:text-[var(--accent)] transition-colors">Проекты</a>
+                    <a href="#skills" data-i18n="nav.skills" class="nav-link-underline shrink-0 hover:text-[var(--accent)] transition-colors">Навыки</a>
+                    <a href="#education" data-i18n="nav.education" class="nav-link-underline shrink-0 hover:text-[var(--accent)] transition-colors">Образование</a>
+                    <a href="#about" data-i18n="nav.about" class="nav-link-underline shrink-0 hover:text-[var(--accent)] transition-colors">О себе</a>
+                    <a href="#contacts" data-i18n="nav.contacts" class="nav-link-underline shrink-0 hover:text-[var(--accent)] transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Правая группа: переключатель языков RU / KZ / EN, переключатель снега, тема и кнопка мобильного меню -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div role="group" aria-label="Language switcher"
+                        class="inline-flex items-center rounded-lg bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 overflow-hidden">
+                        <button type="button" data-lang-btn="ru"
+                            class="lang-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-xs font-semibold bg-transparent transition-colors cursor-pointer">RU</button>
+                        <button type="button" data-lang-btn="kk"
+                            class="lang-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-xs font-semibold bg-transparent transition-colors cursor-pointer">KZ</button>
+                        <button type="button" data-lang-btn="en"
+                            class="lang-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-xs font-semibold bg-transparent transition-colors cursor-pointer">EN</button>
+                    </div>
+
+                    <button id="snow-toggle" type="button" aria-pressed="true" aria-label="Включить или выключить снег" title="Включить или выключить снег"
+                        class="snow-toggle-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-sm font-medium border border-[#0284c7] bg-[#0284c7] text-white transition-colors cursor-pointer">
+                        <span aria-hidden="true" class="text-sm leading-none">&#10052;</span>
+                    </button>
+
+                    <button id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему"
+                        class="w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-muted)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                        <svg id="sun-icon" class="w-4 h-4 text-amber-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                        </svg>
+                        <svg id="moon-icon" class="w-4 h-4 text-sky-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+                        </svg>
+                    </button>
+
+                    <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"
+                        class="md:hidden w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                        <svg id="menu-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Выпадающее мобильное меню поверх контента (не сдвигает вёрстку вниз) -->
+            <div id="mobile-menu"
+                class="hidden md:hidden absolute top-12 left-0 right-0 z-40 bg-[var(--bg-surface)] border-b border-[var(--border-subtle)] shadow-xl px-4 py-3 space-y-1">
+                <a href="#directions" data-i18n="nav.competencies" class="mobile-link nav-link-underline block px-3 py-2 rounded-lg text-sm font-medium hover:bg-[var(--bg-muted)]">Направления</a>
+                <a href="#experience" data-i18n="nav.experience" class="mobile-link nav-link-underline block px-3 py-2 rounded-lg text-sm font-medium hover:bg-[var(--bg-muted)]">Опыт</a>
+                <a href="#projects" data-i18n="nav.projects" class="mobile-link nav-link-underline block px-3 py-2 rounded-lg text-sm font-medium hover:bg-[var(--bg-muted)]">Проекты</a>
+                <a href="#skills" data-i18n="nav.skills" class="mobile-link nav-link-underline block px-3 py-2 rounded-lg text-sm font-medium hover:bg-[var(--bg-muted)]">Навыки</a>
+                <a href="#education" data-i18n="nav.education" class="mobile-link nav-link-underline block px-3 py-2 rounded-lg text-sm font-medium hover:bg-[var(--bg-muted)]">Образование</a>
+                <a href="#about" data-i18n="nav.about" class="mobile-link nav-link-underline block px-3 py-2 rounded-lg text-sm font-medium hover:bg-[var(--bg-muted)]">О себе</a>
+                <a href="#contacts" data-i18n="nav.contacts" class="mobile-link nav-link-underline block px-3 py-2 rounded-lg text-sm font-medium hover:bg-[var(--bg-muted)]">Контакты</a>
+                <div class="pt-2 mt-1 border-t border-[var(--border-subtle)] flex items-center gap-1.5">
+                    <div role="group" aria-label="Language switcher"
+                        class="inline-flex items-center rounded-lg bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 overflow-hidden">
+                        <button type="button" data-lang-btn="ru"
+                            class="lang-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-xs font-semibold bg-transparent transition-colors cursor-pointer">RU</button>
+                        <button type="button" data-lang-btn="kk"
+                            class="lang-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-xs font-semibold bg-transparent transition-colors cursor-pointer">KZ</button>
+                        <button type="button" data-lang-btn="en"
+                            class="lang-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-xs font-semibold bg-transparent transition-colors cursor-pointer">EN</button>
+                    </div>
+                    <button id="snow-toggle-mobile" type="button" aria-pressed="true" aria-label="Включить или выключить снег" title="Включить или выключить снег"
+                        class="snow-toggle-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-sm font-medium border border-[#0284c7] bg-[#0284c7] text-white transition-colors cursor-pointer">
+                        <span aria-hidden="true" class="text-sm leading-none">&#10052;</span>
+                    </button>
+                    <button type="button" data-theme-trigger aria-label="Переключить тему" title="Переключить тему"
+                        class="w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-muted)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                        <svg class="theme-sun-icon w-4 h-4 text-amber-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                        </svg>
+                        <svg class="theme-moon-icon w-4 h-4 text-sky-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Секция Hero внутри первого экрана в стиле образца -->
+        <section id="hero" class="flex-1 flex items-center py-4 lg:py-6 overflow-hidden relative">
+            <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                    <!-- Левая колонка: линия-приветствие, крупный заголовок с акцентом на имени, описание и действия -->
+                    <div class="lg:col-span-7 space-y-3.5 sm:space-y-4 text-left">
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+                            <span class="accent-text" data-i18n="hero.firstName">Алексей</span>
+                            <span data-i18n="hero.lastName">Шарук</span>
+                        </h1>
+
+                        <p data-i18n="hero.role" class="text-base sm:text-xl font-semibold text-muted">
+                            Специалист по информационным системам в экономике
+                        </p>
+
+                        <p data-i18n="hero.summary" class="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+                            Автоматизация учёта на платформе 1С, серверная инфраструктура, экономический анализ и прикладная разработка для повышения эффективности бизнеса.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 no-print">
+                            <a href="#projects" data-i18n="hero.ctaProjects"
+                                class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm">
+                                Смотреть проекты
+                            </a>
+                            <a href="#contacts" data-i18n="hero.ctaContact"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-muted)] hover:border-[var(--accent)] transition-colors">
+                                Связаться со мной
+                            </a>
+                            <button type="button" onclick="window.print()" data-i18n="hero.ctaPrint"
+                                class="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-[var(--accent)] transition-colors cursor-pointer">
+                                Печать / PDF
+                            </button>
+                        </div>
+
+                        <!-- Нижние минималистичные иконки быстрой связи -->
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-3 text-muted no-print">
+                            <div class="flex items-center gap-3">
+                                <a href="tel:+77058713410" aria-label="Позвонить" title="+7 (705) 871-34-10"
+                                    class="w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                    </svg>
+                                </a>
+                                <a href="mailto:sharuk_alexey@mail.ru" aria-label="Написать на почту" title="sharuk_alexey@mail.ru"
+                                    class="w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </a>
+                                <a href="#experience" aria-label="Опыт работы" title="Опыт работы"
+                                    class="w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Правая колонка: портретное фото без рамки с фокусом на фигуру справа -->
+                    <div class="lg:col-span-5 flex items-end justify-center lg:justify-end relative self-end">
+                        <div class="relative w-64 sm:w-80 lg:w-full max-w-[440px] aspect-[4/5] max-h-[38vh] sm:max-h-[48vh] lg:max-h-[78vh] overflow-hidden select-none flex items-end justify-center">
+                            <div class="hero-portrait-backdrop absolute inset-x-4 bottom-2 top-8 rounded-full pointer-events-none" aria-hidden="true"></div>
+                            <img src="Мужчина с татуировкой и скрещёнными руками.png"
+                                alt="Шарук Алексей Андреевич"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x800/1f1f26/38bdf8?text=Sharuk+A.A.';"
+                                class="relative z-10 w-full h-full object-cover object-[76%_top] hero-portrait-mask">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вертикальный индикатор прокрутки в правом нижнем углу первого экрана -->
+            <a href="#directions"
+                class="vertical-scroll-cue inline-flex items-center gap-2 whitespace-nowrap absolute right-3 sm:right-6 bottom-5 sm:bottom-8 z-20 text-[11px] sm:text-xs font-bold uppercase text-muted hover:text-[var(--accent)] transition-colors no-print">
+                <svg class="w-3.5 h-3.5 shrink-0 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-5-5m5 5l5-5"/>
+                </svg>
+                <span data-i18n="hero.scrollDown">Листай ниже</span>
+            </a>
+        </section>
+    </div>
+
+    <!-- 1. Ключевые направления работы -->
+    <section id="directions" class="py-14 sm:py-18 section-muted border-b border-[var(--border-subtle)]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-left max-w-3xl mb-8">
+                <span data-i18n="comp.badge" class="text-xs font-bold uppercase tracking-wider accent-text">Ключевые компетенции</span>
+                <h2 data-i18n="comp.title" class="text-2xl sm:text-3xl font-bold mt-1.5">Ключевые направления работы</h2>
+                <p data-i18n="comp.desc" class="text-sm sm:text-base text-muted mt-2">
+                    Комплексный подход на стыке автоматизации учёта, серверного администрирования, экономического анализа и прикладной разработки.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="surface-card p-5 text-left">
+                    <div class="inline-flex items-center justify-center bg-transparent border-0 p-0 shadow-none text-[#2563eb] dark:text-[#60a5fa] mb-3" aria-hidden="true">
+                        <svg class="w-[30px] h-[30px]" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="comp.c1Title" class="text-base font-bold mb-1.5">1С и автоматизация</h3>
+                    <p data-i18n="comp.c1Text" class="text-sm text-muted leading-relaxed">
+                        Разработка и доработка 1С:УТ и 1С:БУ (8.3), отчёты, отборы, анализ продаж по SKU, Агент Плюс, Битрикс24.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <div class="inline-flex items-center justify-center bg-transparent border-0 p-0 shadow-none text-[#2563eb] dark:text-[#60a5fa] mb-3" aria-hidden="true">
+                        <svg class="w-[30px] h-[30px]" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="7" rx="2"/>
+                            <rect x="2" y="14" width="20" height="7" rx="2"/>
+                            <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
+                            <line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+                            <line x1="10" y1="6.5" x2="18" y2="6.5"/>
+                            <line x1="10" y1="17.5" x2="18" y2="17.5"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="comp.c2Title" class="text-base font-bold mb-1.5">ИТ и инфраструктура</h3>
+                    <p data-i18n="comp.c2Text" class="text-sm text-muted leading-relaxed">
+                        Windows Server (AD, GPO, RDS), виртуализация VMware и Hyper-V, резервное копирование, сети, видеонаблюдение и радиосвязь.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <div class="inline-flex items-center justify-center bg-transparent border-0 p-0 shadow-none text-[#2563eb] dark:text-[#60a5fa] mb-3" aria-hidden="true">
+                        <svg class="w-[30px] h-[30px]" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"/>
+                            <path d="M7 14l4-4 3 3 6-6"/>
+                            <path d="M16 7h4v4"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="comp.c3Title" class="text-base font-bold mb-1.5">Экономика и АХО</h3>
+                    <p data-i18n="comp.c3Text" class="text-sm text-muted leading-relaxed">
+                        Экономический учёт, сметная и строительная документация, расчёт ФОТ, управление АХО, договоры, закупки, ТМЦ и инвентаризация.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <div class="inline-flex items-center justify-center bg-transparent border-0 p-0 shadow-none text-[#2563eb] dark:text-[#60a5fa] mb-3" aria-hidden="true">
+                        <svg class="w-[30px] h-[30px]" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                            <line x1="14" y1="4" x2="10" y2="20"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="comp.c4Title" class="text-base font-bold mb-1.5">Разработка и графика</h3>
+                    <p data-i18n="comp.c4Text" class="text-sm text-muted leading-relaxed">
+                        SQL/MySQL, C#, C++, Python, PHP, HTML/CSS, 2D-графика и полиграфия, 3D-моделирование и участие в игровых проектах.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-7 flex justify-end no-print">
+                <a href="#top" class="btn-top"><span data-i18n="common.backToTop">↑ Наверх</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Опыт работы -->
+    <section id="experience" class="py-14 sm:py-18 section-light border-b border-[var(--border-subtle)]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-left max-w-3xl mb-6">
+                <span data-i18n="exp.badge" class="text-xs font-bold uppercase tracking-wider accent-text">Карьерный путь</span>
+                <h2 data-i18n="exp.title" class="text-2xl sm:text-3xl font-bold mt-1.5">Опыт работы</h2>
+                <p data-i18n="exp.desc" class="text-sm sm:text-base text-muted mt-2">
+                    Хронология профессионального опыта с фильтрацией по ключевым направлениям деятельности.
+                </p>
+            </div>
+
+            <!-- Фильтры опыта работы -->
+            <div class="flex flex-wrap gap-2 mb-8 no-print">
+                <button type="button" data-filter="all" data-i18n="exp.filterAll"
+                    class="exp-filter active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0284c7] text-white cursor-pointer">
+                    Весь опыт (7)
+                </button>
+                <button type="button" data-filter="it" data-i18n="exp.filterIt"
+                    class="exp-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-muted)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                    ИТ и 1С
+                </button>
+                <button type="button" data-filter="econ" data-i18n="exp.filterEcon"
+                    class="exp-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-muted)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                    Экономика и управление
+                </button>
+                <button type="button" data-filter="design" data-i18n="exp.filterDesign"
+                    class="exp-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-muted)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                    Дизайн и разработка
+                </button>
+            </div>
+
+            <div id="experience-timeline" class="relative pl-8 sm:pl-10 space-y-6">
+                <div id="experience-timeline-line" class="timeline-line" aria-hidden="true"></div>
+
+                <!-- 1. АО «Банк Хоум Кредит» -->
+                <article data-category="econ" class="exp-item relative">
+                    <span class="exp-marker absolute -left-8 sm:-left-10 top-5 w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">1</span>
+                    <div class="surface-card p-5 sm:p-6 text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                            <div>
+                                <h3 data-i18n="exp.j1Role" class="text-lg font-bold">Специалист по хозяйственному обеспечению</h3>
+                                <p data-i18n="exp.j1Company" class="text-sm font-semibold accent-text">АО «Банк Хоум Кредит»</p>
+                            </div>
+                            <span data-i18n="exp.j1Period" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 self-start sm:self-auto">
+                                10.2023 — по т.в.
+                            </span>
+                        </div>
+                        <p data-i18n="exp.j1Desc" class="text-sm text-muted leading-relaxed">
+                            Ведение документации по оплатам, учёту и хозяйственному обеспечению. Подготовка договоров и заявок на оплату. Организация текущих и капитальных ремонтных работ. Учёт, передача и выдача товарно-материальных ценностей и основных средств. Поиск поставщиков и взаимодействие с подрядными организациями. Контроль исполнения заявок и хозяйственных задач. Проведение инвентаризации. Подготовка отчётности и контроль хозяйственных процессов.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 2. ИП Безгачева О.А., компания «Сказка» -->
+                <article data-category="it" class="exp-item relative">
+                    <span class="exp-marker absolute -left-8 sm:-left-10 top-5 w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">2</span>
+                    <div class="surface-card p-5 sm:p-6 text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                            <div>
+                                <h3 data-i18n="exp.j2Role" class="text-lg font-bold">Специалист по ИТ</h3>
+                                <p data-i18n="exp.j2Company" class="text-sm font-semibold accent-text">ИП Безгачева О.А., компания «Сказка»</p>
+                            </div>
+                            <span data-i18n="exp.j2Period" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--bg-muted)] text-muted border border-[var(--border-subtle)] self-start sm:self-auto">
+                                06.2022 — 10.2023
+                            </span>
+                        </div>
+                        <p data-i18n="exp.j2Desc" class="text-sm text-muted leading-relaxed mb-3">
+                            Разработка и доработка функциональности 1С. Развёртывание и обслуживание серверов. Обеспечение защиты данных. Обслуживание компьютеров, периферийного оборудования и локальной сети. Анализ продаж и товарных остатков. Сопровождение торговой документации. Техническая поддержка бухгалтерии.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-[var(--bg-muted)] border border-[var(--border-subtle)]">
+                            <p data-i18n="exp.j2ProjectsTitle" class="text-xs font-bold uppercase tracking-wider accent-text mb-2.5">Проекты 1С:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                                    <span data-i18n="exp.p1">1С:УТ. Реестр расходных ордеров</span>
+                                </div>
+                                <div class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                                    <span data-i18n="exp.p2">1С:УТ. Отчет о продажах и остатках товара</span>
+                                </div>
+                                <div class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                                    <span data-i18n="exp.p3">1С:УТ. Поиск товара</span>
+                                </div>
+                                <div class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                                    <span data-i18n="exp.p4">1С:УТ. Пересчет цен в накладных</span>
+                                </div>
+                                <div class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                                    <span data-i18n="exp.p5">1С:УТ. Дополнительный отбор товара</span>
+                                </div>
+                                <div class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                                    <span data-i18n="exp.p6">1С:БУ. Учет дней рождений и отпусков</span>
+                                </div>
+                                <div class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                                    <span data-i18n="exp.p7">1С:УТ. Понедельный анализ продаж по ТА с SKU</span>
+                                </div>
+                                <div class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                                    <span data-i18n="exp.p8">1С:Б. Автоматическое формирование ежемесячного отчета 1-ТС</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. ТОО «Navistar Asia» -->
+                <article data-category="it econ" class="exp-item relative">
+                    <span class="exp-marker absolute -left-8 sm:-left-10 top-5 w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">3</span>
+                    <div class="surface-card p-5 sm:p-6 text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                            <div>
+                                <h3 data-i18n="exp.j3Role" class="text-lg font-bold">Руководитель отдела</h3>
+                                <p data-i18n="exp.j3Company" class="text-sm font-semibold accent-text">ТОО «Navistar Asia»</p>
+                            </div>
+                            <span data-i18n="exp.j3Period" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--bg-muted)] text-muted border border-[var(--border-subtle)] self-start sm:self-auto">
+                                09.2021 — 06.2022
+                            </span>
+                        </div>
+                        <p data-i18n="exp.j3Desc" class="text-sm text-muted leading-relaxed">
+                            Организация работы отдела и обеспечение бесперебойной деятельности предприятия. Установка и монтаж систем видеонаблюдения и радиосвязи. Развитие и совершенствование цифровой инфраструктуры. Закупка, настройка и обслуживание сетевого оборудования. Восстановление и защита данных серверных систем. Организация технических процессов и решение административных задач.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 4. ТОО АФ «Родина» -->
+                <article data-category="econ" class="exp-item relative">
+                    <span class="exp-marker absolute -left-8 sm:-left-10 top-5 w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">4</span>
+                    <div class="surface-card p-5 sm:p-6 text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                            <div>
+                                <h3 data-i18n="exp.j4Role" class="text-lg font-bold">Гл. экономист, сметчик</h3>
+                                <p data-i18n="exp.j4Company" class="text-sm font-semibold accent-text">ТОО АФ «Родина»</p>
+                            </div>
+                            <span data-i18n="exp.j4Period" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--bg-muted)] text-muted border border-[var(--border-subtle)] self-start sm:self-auto">
+                                10.2018 — 06.2021
+                            </span>
+                        </div>
+                        <p data-i18n="exp.j4Desc" class="text-sm text-muted leading-relaxed">
+                            Экономический учёт и анализ деятельности. Ценообразование и расчёт финансовых показателей. Анализ и начисление заработной платы для коллектива численностью около 600 сотрудников. Сбор, обработка и подготовка документации для строительных проектов. Сопровождение процессов согласования, регистрации и реализации строительных объектов. Участие в сопровождении более 30 строительных объектов на различных этапах реализации.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 5. ТОО «NL technology» -->
+                <article data-category="design" class="exp-item relative">
+                    <span class="exp-marker absolute -left-8 sm:-left-10 top-5 w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">5</span>
+                    <div class="surface-card p-5 sm:p-6 text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                            <div>
+                                <h3 data-i18n="exp.j5Role" class="text-lg font-bold">Дизайнер, разработчик</h3>
+                                <p data-i18n="exp.j5Company" class="text-sm font-semibold accent-text">NLTechnology</p>
+                            </div>
+                            <span data-i18n="exp.j5Period" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--bg-muted)] text-muted border border-[var(--border-subtle)] self-start sm:self-auto">
+                                NLTechnology
+                            </span>
+                        </div>
+                        <p data-i18n="exp.j5Desc" class="text-sm text-muted leading-relaxed mb-3">
+                            Проекты, к которым относится опыт работы в NLTechnology.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-[var(--bg-muted)] border border-[var(--border-subtle)]">
+                            <p data-i18n="exp.j5ProjectsTitle" class="text-xs font-bold uppercase tracking-wider accent-text mb-2.5">Проекты NLTechnology:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                                <a href="https://store.steampowered.com/app/1049800/BLOCKADE/" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors flex items-center justify-between gap-2">
+                                    <span>BLOCKADE</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://store.steampowered.com/app/391460/WARMODE/?curator_clanid=34680852" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors flex items-center justify-between gap-2">
+                                    <span>WARMODE</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://store.steampowered.com/app/1051890/BLOCKADE_War_Stories/?curator_clanid=34680852" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors flex items-center justify-between gap-2">
+                                    <span>BLOCKADE War Stories</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://store.steampowered.com/app/409510/Genesis_Online/?curator_clanid=34680852" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors flex items-center justify-between gap-2">
+                                    <span>Genesis Online</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://store.steampowered.com/app/302830/BLOCKADE_3D/?curator_clanid=34680852" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors flex items-center justify-between gap-2">
+                                    <span>BLOCKADE 3D</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://vk.com" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors flex items-center justify-between gap-2">
+                                    <span>Underdog</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. ДБ АО «Банк Хоум Кредит» -->
+                <article data-category="it" class="exp-item relative">
+                    <span class="exp-marker absolute -left-8 sm:-left-10 top-5 w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">6</span>
+                    <div class="surface-card p-5 sm:p-6 text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                            <div>
+                                <h3 data-i18n="exp.j6Role" class="text-lg font-bold">Специалист по ИТ</h3>
+                                <p data-i18n="exp.j6Company" class="text-sm font-semibold accent-text">ДБ АО «Банк Хоум Кредит»</p>
+                            </div>
+                            <span data-i18n="exp.j6Period" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--bg-muted)] text-muted border border-[var(--border-subtle)] self-start sm:self-auto">
+                                12.2011 — 06.2014
+                            </span>
+                        </div>
+                        <p data-i18n="exp.j6Desc" class="text-sm text-muted leading-relaxed">
+                            Техническая поддержка и консультирование сотрудников. Обслуживание около 150 рабочих мест. Настройка и обслуживание компьютеров и периферийного оборудования. Поддержка локальной сети и сетевой инфраструктуры. Сопровождение банковского программного обеспечения. Проведение инвентаризации оборудования.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 7. ТОО «ЭкспрессПринт» -->
+                <article data-category="design econ" class="exp-item relative">
+                    <span class="exp-marker absolute -left-8 sm:-left-10 top-5 w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">7</span>
+                    <div class="surface-card p-5 sm:p-6 text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                            <div>
+                                <h3 data-i18n="exp.j7Role" class="text-lg font-bold">Дизайнер, помощник директора</h3>
+                                <p data-i18n="exp.j7Company" class="text-sm font-semibold accent-text">ТОО «ЭкспрессПринт»</p>
+                            </div>
+                            <span data-i18n="exp.j7Period" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--bg-muted)] text-muted border border-[var(--border-subtle)] self-start sm:self-auto">
+                                02.2003 — 11.2011
+                            </span>
+                        </div>
+                        <p data-i18n="exp.j7Desc" class="text-sm text-muted leading-relaxed">
+                            Разработка рекламной и полиграфической продукции. Компьютерная графика и дизайн. Ведение текущей бухгалтерской документации. Обучение сотрудников. Организация и управление деятельностью офиса.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="mt-7 flex justify-end no-print">
+                <a href="#top" class="btn-top"><span data-i18n="common.backToTop">↑ Наверх</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.1. Проекты по опыту из резюме -->
+    <section id="projects" class="py-14 sm:py-18 section-muted border-b border-[var(--border-subtle)]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-left max-w-3xl mb-6">
+                <span data-i18n="proj.badge" class="text-xs font-bold uppercase tracking-wider accent-text">Практические кейсы из резюме</span>
+                <h2 data-i18n="proj.title" class="text-2xl sm:text-3xl font-bold mt-1.5">Проекты</h2>
+                <p data-i18n="proj.desc" class="text-sm sm:text-base text-muted mt-2">
+                    Ключевые автоматизации 1С, аналитические отчёты и инфраструктурные задачи. Нажмите на скриншот для полноэкранного просмотра.
+                </p>
+            </div>
+
+            <!-- Фильтры проектов (в стиле фильтра «Опыт работы») -->
+            <div class="flex flex-wrap gap-2 mb-8 no-print">
+                <button type="button" data-proj-filter="all" data-i18n="proj.filterAll"
+                    class="proj-filter active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0284c7] text-white cursor-pointer">
+                    Все проекты (12)
+                </button>
+                <button type="button" data-proj-filter="nltech" data-i18n="proj.filterNltech"
+                    class="proj-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                    NLTechnology (6)
+                </button>
+                <button type="button" data-proj-filter="trade" data-i18n="proj.filterTrade"
+                    class="proj-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                    1С:УТ и продажи
+                </button>
+                <button type="button" data-proj-filter="acc" data-i18n="proj.filterAcc"
+                    class="proj-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                    1С:БУ и отчёты
+                </button>
+                <button type="button" data-proj-filter="infra" data-i18n="proj.filterInfra"
+                    class="proj-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                    Учёт и инфраструктура
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- NLTechnology 1: BLOCKADE -->
+                <article data-proj-cat="nltech" class="proj-item surface-card p-5 flex flex-col justify-between gap-4 text-left">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span data-i18n="proj.nlBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+                                NLTechnology
+                            </span>
+                        </div>
+                        <h3 class="text-base font-bold">BLOCKADE</h3>
+                        <p data-i18n="proj.nlSlot" class="text-sm text-muted leading-relaxed min-h-[2.75rem]">
+                            NLTechnology · Проект
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                        <a href="https://store.steampowered.com/app/1049800/BLOCKADE/" target="_blank" rel="noopener noreferrer"
+                            class="accent-text hover:underline inline-flex items-center gap-1">
+                            <span data-i18n="proj.externalLink">Открыть проект</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- NLTechnology 2: WARMODE -->
+                <article data-proj-cat="nltech" class="proj-item surface-card p-5 flex flex-col justify-between gap-4 text-left">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span data-i18n="proj.nlBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+                                NLTechnology
+                            </span>
+                        </div>
+                        <h3 class="text-base font-bold">WARMODE</h3>
+                        <p data-i18n="proj.nlSlot" class="text-sm text-muted leading-relaxed min-h-[2.75rem]">
+                            NLTechnology · Проект
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                        <a href="https://store.steampowered.com/app/391460/WARMODE/?curator_clanid=34680852" target="_blank" rel="noopener noreferrer"
+                            class="accent-text hover:underline inline-flex items-center gap-1">
+                            <span data-i18n="proj.externalLink">Открыть проект</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- NLTechnology 3: BLOCKADE War Stories -->
+                <article data-proj-cat="nltech" class="proj-item surface-card p-5 flex flex-col justify-between gap-4 text-left">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span data-i18n="proj.nlBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+                                NLTechnology
+                            </span>
+                        </div>
+                        <h3 class="text-base font-bold">BLOCKADE War Stories</h3>
+                        <p data-i18n="proj.nlSlot" class="text-sm text-muted leading-relaxed min-h-[2.75rem]">
+                            NLTechnology · Проект
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                        <a href="https://store.steampowered.com/app/1051890/BLOCKADE_War_Stories/?curator_clanid=34680852" target="_blank" rel="noopener noreferrer"
+                            class="accent-text hover:underline inline-flex items-center gap-1">
+                            <span data-i18n="proj.externalLink">Открыть проект</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- NLTechnology 4: Genesis Online -->
+                <article data-proj-cat="nltech" class="proj-item surface-card p-5 flex flex-col justify-between gap-4 text-left">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span data-i18n="proj.nlBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+                                NLTechnology
+                            </span>
+                        </div>
+                        <h3 class="text-base font-bold">Genesis Online</h3>
+                        <p data-i18n="proj.nlSlot" class="text-sm text-muted leading-relaxed min-h-[2.75rem]">
+                            NLTechnology · Проект
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                        <a href="https://store.steampowered.com/app/409510/Genesis_Online/?curator_clanid=34680852" target="_blank" rel="noopener noreferrer"
+                            class="accent-text hover:underline inline-flex items-center gap-1">
+                            <span data-i18n="proj.externalLink">Открыть проект</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- NLTechnology 5: BLOCKADE 3D -->
+                <article data-proj-cat="nltech" class="proj-item surface-card p-5 flex flex-col justify-between gap-4 text-left">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span data-i18n="proj.nlBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+                                NLTechnology
+                            </span>
+                        </div>
+                        <h3 class="text-base font-bold">BLOCKADE 3D</h3>
+                        <p data-i18n="proj.nlSlot" class="text-sm text-muted leading-relaxed min-h-[2.75rem]">
+                            NLTechnology · Проект
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                        <a href="https://store.steampowered.com/app/302830/BLOCKADE_3D/?curator_clanid=34680852" target="_blank" rel="noopener noreferrer"
+                            class="accent-text hover:underline inline-flex items-center gap-1">
+                            <span data-i18n="proj.externalLink">Открыть проект</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- NLTechnology 6: Underdog -->
+                <article data-proj-cat="nltech" class="proj-item surface-card p-5 flex flex-col justify-between gap-4 text-left">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span data-i18n="proj.nlBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+                                NLTechnology
+                            </span>
+                        </div>
+                        <h3 class="text-base font-bold">Underdog</h3>
+                        <p data-i18n="proj.nlSlot" class="text-sm text-muted leading-relaxed min-h-[2.75rem]">
+                            NLTechnology · Проект
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                        <a href="https://vk.com" target="_blank" rel="noopener noreferrer"
+                            class="accent-text hover:underline inline-flex items-center gap-1">
+                            <span data-i18n="proj.externalLink">Открыть проект</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Проект 1 -->
+                <article data-proj-cat="trade" class="proj-item surface-card overflow-hidden flex flex-col text-left">
+                    <button type="button"
+                        data-lightbox-src="c9552cd117fbb68615e64bac50b9f358.jpg"
+                        data-lightbox-caption="1С:УТ. Понедельный анализ продаж по ТА с SKU"
+                        class="group relative w-full h-44 bg-[var(--bg-muted)] overflow-hidden cursor-pointer border-b border-[var(--border-subtle)] text-left">
+                        <img src="c9552cd117fbb68615e64bac50b9f358.jpg"
+                            alt="1С:УТ. Понедельный анализ продаж по ТА с SKU"
+                            onerror="this.onerror=null;this.src='https://placehold.co/640x360/1f1f26/38bdf8?text=1C+SKU+Analytics';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span data-i18n="proj.zoomHint"
+                            class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-white backdrop-blur-xs">
+                            На весь экран
+                        </span>
+                    </button>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <span data-i18n="proj.p1Tag" class="inline-block text-[11px] font-bold uppercase tracking-wider accent-text mb-1">1С:Управление торговлей</span>
+                            <h3 data-i18n="proj.p1Title" class="text-base font-bold mb-1.5">Понедельный анализ продаж по ТА с SKU</h3>
+                            <p data-i18n="proj.p1Desc" class="text-sm text-muted leading-relaxed">
+                                Аналитический отчёт по динамике продаж торговых агентов в разрезе номенклатуры (SKU) и остатков на складах.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                            <a href="#experience" data-i18n="proj.openLink" class="accent-text hover:underline">Подробнее о проекте →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Проект 2 -->
+                <article data-proj-cat="trade" class="proj-item surface-card overflow-hidden flex flex-col text-left">
+                    <button type="button"
+                        data-lightbox-src="IMG_20261202_194743_254.jpg"
+                        data-lightbox-caption="1С:УТ. Отчёт о продажах и остатках товара"
+                        class="group relative w-full h-44 bg-[var(--bg-muted)] overflow-hidden cursor-pointer border-b border-[var(--border-subtle)] text-left">
+                        <img src="IMG_20261202_194743_254.jpg"
+                            alt="1С:УТ. Отчёт о продажах и остатках товара"
+                            onerror="this.onerror=null;this.src='https://placehold.co/640x360/1f1f26/38bdf8?text=1C+Stock+Report';"
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                        <span data-i18n="proj.zoomHint"
+                            class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-white backdrop-blur-xs">
+                            На весь экран
+                        </span>
+                    </button>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <span data-i18n="proj.p2Tag" class="inline-block text-[11px] font-bold uppercase tracking-wider accent-text mb-1">1С:Управление торговлей</span>
+                            <h3 data-i18n="proj.p2Title" class="text-base font-bold mb-1.5">Отчёт о продажах и остатках товара</h3>
+                            <p data-i18n="proj.p2Desc" class="text-sm text-muted leading-relaxed">
+                                Оперативный контроль оборачиваемости запасов, расширенный поиск и дополнительные отборы позиций в документах.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                            <a href="#experience" data-i18n="proj.openLink" class="accent-text hover:underline">Подробнее о проекте →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Проект 3 -->
+                <article data-proj-cat="trade" class="proj-item surface-card overflow-hidden flex flex-col text-left">
+                    <button type="button"
+                        data-lightbox-src="c9552cd117fbb68615e64bac50b9f358.jpg"
+                        data-lightbox-caption="1С:УТ. Реестр расходных ордеров и пересчёт цен"
+                        class="group relative w-full h-44 bg-[var(--bg-muted)] overflow-hidden cursor-pointer border-b border-[var(--border-subtle)] text-left">
+                        <img src="c9552cd117fbb68615e64bac50b9f358.jpg"
+                            alt="1С:УТ. Реестр расходных ордеров и пересчёт цен"
+                            onerror="this.onerror=null;this.src='https://placehold.co/640x360/1f1f26/38bdf8?text=1C+Orders+Prices';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span data-i18n="proj.zoomHint"
+                            class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-white backdrop-blur-xs">
+                            На весь экран
+                        </span>
+                    </button>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <span data-i18n="proj.p3Tag" class="inline-block text-[11px] font-bold uppercase tracking-wider accent-text mb-1">Торговый документооборот</span>
+                            <h3 data-i18n="proj.p3Title" class="text-base font-bold mb-1.5">Реестр расходных ордеров и цен</h3>
+                            <p data-i18n="proj.p3Desc" class="text-sm text-muted leading-relaxed">
+                                Ускорение проверки расходных ордеров и автоматизированный пересчёт цен в накладных при изменении условий.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                            <a href="#experience" data-i18n="proj.openLink" class="accent-text hover:underline">Подробнее о проекте →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Проект 4 -->
+                <article data-proj-cat="acc" class="proj-item surface-card overflow-hidden flex flex-col text-left">
+                    <button type="button"
+                        data-lightbox-src="IMG_20261202_194743_254.jpg"
+                        data-lightbox-caption="1С:Б. Автоматическое формирование отчёта 1-ТС"
+                        class="group relative w-full h-44 bg-[var(--bg-muted)] overflow-hidden cursor-pointer border-b border-[var(--border-subtle)] text-left">
+                        <img src="IMG_20261202_194743_254.jpg"
+                            alt="1С:Б. Автоматическое формирование отчёта 1-ТС"
+                            onerror="this.onerror=null;this.src='https://placehold.co/640x360/1f1f26/38bdf8?text=1C+Report+1-TS';"
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                        <span data-i18n="proj.zoomHint"
+                            class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-white backdrop-blur-xs">
+                            На весь экран
+                        </span>
+                    </button>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <span data-i18n="proj.p4Tag" class="inline-block text-[11px] font-bold uppercase tracking-wider accent-text mb-1">1С:Бухгалтерия</span>
+                            <h3 data-i18n="proj.p4Title" class="text-base font-bold mb-1.5">Автоформирование отчёта 1-ТС</h3>
+                            <p data-i18n="proj.p4Desc" class="text-sm text-muted leading-relaxed">
+                                Ежемесячная автоматическая сборка данных для статистической формы 1-ТС без ручного переноса цифр.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                            <a href="#experience" data-i18n="proj.openLink" class="accent-text hover:underline">Подробнее о проекте →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Проект 5 -->
+                <article data-proj-cat="acc" class="proj-item surface-card overflow-hidden flex flex-col text-left">
+                    <button type="button"
+                        data-lightbox-src="c9552cd117fbb68615e64bac50b9f358.jpg"
+                        data-lightbox-caption="1С:БУ. Учёт дней рождений и отпусков"
+                        class="group relative w-full h-44 bg-[var(--bg-muted)] overflow-hidden cursor-pointer border-b border-[var(--border-subtle)] text-left">
+                        <img src="c9552cd117fbb68615e64bac50b9f358.jpg"
+                            alt="1С:БУ. Учёт дней рождений и отпусков"
+                            onerror="this.onerror=null;this.src='https://placehold.co/640x360/1f1f26/38bdf8?text=1C+HR+Calendar';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span data-i18n="proj.zoomHint"
+                            class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-white backdrop-blur-xs">
+                            На весь экран
+                        </span>
+                    </button>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <span data-i18n="proj.p5Tag" class="inline-block text-[11px] font-bold uppercase tracking-wider accent-text mb-1">Кадровый контроль</span>
+                            <h3 data-i18n="proj.p5Title" class="text-base font-bold mb-1.5">Учёт дней рождений и отпусков</h3>
+                            <p data-i18n="proj.p5Desc" class="text-sm text-muted leading-relaxed">
+                                Наглядный календарь отпусков и памятных дат сотрудников для планирования работы подразделений.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                            <a href="#experience" data-i18n="proj.openLink" class="accent-text hover:underline">Подробнее о проекте →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Проект 6 -->
+                <article data-proj-cat="infra" class="proj-item surface-card overflow-hidden flex flex-col text-left">
+                    <button type="button"
+                        data-lightbox-src="IMG_20261202_194743_254.jpg"
+                        data-lightbox-caption="Серверная инфраструктура, ФОТ и строительный учёт"
+                        class="group relative w-full h-44 bg-[var(--bg-muted)] overflow-hidden cursor-pointer border-b border-[var(--border-subtle)] text-left">
+                        <img src="IMG_20261202_194743_254.jpg"
+                            alt="Серверная инфраструктура, ФОТ и строительный учёт"
+                            onerror="this.onerror=null;this.src='https://placehold.co/640x360/1f1f26/38bdf8?text=Infra+and+Econ';"
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                        <span data-i18n="proj.zoomHint"
+                            class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-white backdrop-blur-xs">
+                            На весь экран
+                        </span>
+                    </button>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <span data-i18n="proj.p6Tag" class="inline-block text-[11px] font-bold uppercase tracking-wider accent-text mb-1">ИТ, ФОТ и экономика</span>
+                            <h3 data-i18n="proj.p6Title" class="text-base font-bold mb-1.5">Инфраструктура, ФОТ и объекты</h3>
+                            <p data-i18n="proj.p6Desc" class="text-sm text-muted leading-relaxed">
+                                Администрирование серверов и сетей, сопровождение смет и 30+ строительных объектов, расчёт ФОТ на ~600 человек.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                            <a href="#experience" data-i18n="proj.openLink" class="accent-text hover:underline">Подробнее о проекте →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="mt-7 flex justify-end no-print">
+                <a href="#top" class="btn-top"><span data-i18n="common.backToTop">↑ Наверх</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Профессиональные навыки -->
+    <section id="skills" class="py-14 sm:py-18 section-muted border-b border-[var(--border-subtle)]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-left max-w-3xl mb-8">
+                <span data-i18n="skills.badge" class="text-xs font-bold uppercase tracking-wider accent-text">Технологический стек и компетенции</span>
+                <h2 data-i18n="skills.title" class="text-2xl sm:text-3xl font-bold mt-1.5">Профессиональные навыки</h2>
+                <p data-i18n="skills.desc" class="text-sm sm:text-base text-muted mt-2">
+                    Практические инструменты из резюме: системное администрирование, автоматизация 1С, базы данных, программирование, веб, графика и 3D.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="surface-card p-5 text-left">
+                    <h3 data-i18n="skills.s1Title" class="text-sm font-bold uppercase tracking-wider accent-text mb-2.5">Администрирование</h3>
+                    <p data-i18n="skills.s1Text" class="text-sm text-muted leading-relaxed">
+                        Ms Windows 2016 Server (ActiveDirectory, Group Policy, Remote Desktop Services, резервное копирование, виртуализация). VMware, Hyper-V.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <h3 data-i18n="skills.s2Title" class="text-sm font-bold uppercase tracking-wider accent-text mb-2.5">Автоматизация</h3>
+                    <p data-i18n="skills.s2Text" class="text-sm text-muted leading-relaxed">
+                        1С:Предприятие 8.3, 1С:Управление торговлей 8.3, 1С:Бухгалтерия 8.3. Агент Плюс. Битрикс24.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <h3 data-i18n="skills.s3Title" class="text-sm font-bold uppercase tracking-wider accent-text mb-2.5">Базы данных</h3>
+                    <p data-i18n="skills.s3Text" class="text-sm text-muted leading-relaxed">
+                        MySQL, SQL.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <h3 data-i18n="skills.s4Title" class="text-sm font-bold uppercase tracking-wider accent-text mb-2.5">Программирование</h3>
+                    <p data-i18n="skills.s4Text" class="text-sm text-muted leading-relaxed">
+                        С#, C++, Python, PHP.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <h3 data-i18n="skills.s5Title" class="text-sm font-bold uppercase tracking-wider accent-text mb-2.5">Web</h3>
+                    <p data-i18n="skills.s5Text" class="text-sm text-muted leading-relaxed">
+                        HTML, CSS.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <h3 data-i18n="skills.s6Title" class="text-sm font-bold uppercase tracking-wider accent-text mb-2.5">Графика</h3>
+                    <p data-i18n="skills.s6Text" class="text-sm text-muted leading-relaxed">
+                        Corel Draw, Adobe Illustrator, Adobe Photoshop.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <h3 data-i18n="skills.s7Title" class="text-sm font-bold uppercase tracking-wider accent-text mb-2.5">Моделирование</h3>
+                    <p data-i18n="skills.s7Text" class="text-sm text-muted leading-relaxed">
+                        Autodesk 3D Max, Blender3D.
+                    </p>
+                </div>
+
+                <div class="surface-card p-5 text-left">
+                    <h3 data-i18n="skills.s8Title" class="text-sm font-bold uppercase tracking-wider accent-text mb-2.5">Базовые</h3>
+                    <p data-i18n="skills.s8Text" class="text-sm text-muted leading-relaxed">
+                        Сборка ПК. Установка и настройка ОС Ms Windows. Установка и настройка прикладных приложений. Установка и подключение периферийных устройств.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-7 flex justify-end no-print">
+                <a href="#top" class="btn-top"><span data-i18n="common.backToTop">↑ Наверх</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Образование, языки и дополнительная информация -->
+    <section id="education" class="py-14 sm:py-18 section-light border-b border-[var(--border-subtle)]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Образование -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="text-left">
+                        <span data-i18n="edu.badge" class="text-xs font-bold uppercase tracking-wider accent-text">Академическая база</span>
+                        <h2 data-i18n="edu.title" class="text-2xl sm:text-3xl font-bold mt-1.5">Образование</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="surface-card p-5 sm:p-6 text-left">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span data-i18n="edu.e1Years" class="text-xs font-bold uppercase tracking-wider accent-text">2013 — 2015 г.</span>
+                                <span data-i18n="edu.e1Degree" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">Магистр</span>
+                            </div>
+                            <h3 data-i18n="edu.e1Spec" class="text-lg font-bold">Информатика и вычислительная техника</h3>
+                            <p data-i18n="edu.e1Org" class="text-sm text-muted mt-1">НАЧОУ ВПО «Современная Гуманитарная Академия»</p>
+                        </div>
+
+                        <div class="surface-card p-5 sm:p-6 text-left">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span data-i18n="edu.e2Years" class="text-xs font-bold uppercase tracking-wider accent-text">2000 — 2005 г.</span>
+                                <span data-i18n="edu.e2Degree" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">Специалист</span>
+                            </div>
+                            <h3 data-i18n="edu.e2Spec" class="text-lg font-bold">Информационные системы в экономике</h3>
+                            <p data-i18n="edu.e2Org" class="text-sm text-muted mt-1">ВУЗ «Кокшетауский институт экономики и менеджмента»</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 flex justify-end no-print">
+                        <a href="#top" class="btn-top"><span data-i18n="common.backToTop">↑ Наверх</span></a>
+                    </div>
+                </div>
+
+                <!-- Языки и данные -->
+                <div id="about" class="lg:col-span-5 space-y-5">
+                    <div class="text-left">
+                        <span data-i18n="extra.badge" class="text-xs font-bold uppercase tracking-wider accent-text">Языки и профиль</span>
+                        <h2 data-i18n="extra.title" class="text-2xl sm:text-3xl font-bold mt-1.5">Дополнительно</h2>
+                    </div>
+
+                    <div class="surface-card p-5 sm:p-6 space-y-3 text-left">
+                        <h3 data-i18n="extra.langTitle" class="text-sm font-bold uppercase tracking-wider accent-text mb-2">Знание языков</h3>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--bg-muted)]">
+                            <span data-i18n="extra.langRu" class="text-sm font-semibold">Русский</span>
+                            <span data-i18n="extra.langRuLvl" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Родной</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--bg-muted)]">
+                            <span data-i18n="extra.langEn" class="text-sm font-semibold">Английский</span>
+                            <span data-i18n="extra.langEnLvl" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">А2</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--bg-muted)]">
+                            <span data-i18n="extra.langKk" class="text-sm font-semibold">Казахский</span>
+                            <span data-i18n="extra.langKkLvl" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-muted">А1</span>
+                        </div>
+
+                        <div class="pt-3 border-t border-[var(--border-subtle)] text-xs sm:text-sm text-muted space-y-1">
+                            <p data-i18n="extra.age">Возраст: 43 года (1983 г.р.)</p>
+                            <p data-i18n="extra.city">Город: РК, г. Кокшетау</p>
+                            <p data-i18n="extra.driver">Водительское удостоверение: категория В</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 flex justify-end no-print">
+                        <a href="#top" class="btn-top"><span data-i18n="common.backToTop">↑ Наверх</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Контакты и форма обратной связи -->
+    <section id="contacts" class="py-14 sm:py-18 section-muted">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-left max-w-3xl mb-8">
+                <span data-i18n="contacts.badge" class="text-xs font-bold uppercase tracking-wider accent-text">Связь</span>
+                <h2 data-i18n="contacts.title" class="text-2xl sm:text-3xl font-bold mt-1.5">Контактная информация</h2>
+                <p data-i18n="contacts.desc" class="text-sm sm:text-base text-muted mt-2">
+                    Свяжитесь напрямую по телефону или электронной почте либо отправьте сообщение через форму.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 space-y-4 text-left">
+                    <div class="surface-card p-5">
+                        <p data-i18n="contacts.phoneLabel" class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Мобильный телефон</p>
+                        <div class="flex items-center justify-between gap-2">
+                            <a href="tel:+77058713410" class="text-base sm:text-lg font-bold hover:text-[var(--accent)] transition-colors">+7 (705) 871-34-10</a>
+                            <button type="button" data-copy="+7 (705) 871-34-10" data-i18n="contacts.copy"
+                                class="copy-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--bg-muted)] hover:bg-sky-100 dark:hover:bg-sky-950 hover:text-[var(--accent)] transition-colors cursor-pointer no-print">
+                                Копировать
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="surface-card p-5">
+                        <p data-i18n="contacts.emailLabel" class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Электронная почта</p>
+                        <div class="flex items-center justify-between gap-2">
+                            <a href="mailto:sharuk_alexey@mail.ru" class="text-base sm:text-lg font-bold break-all hover:text-[var(--accent)] transition-colors">sharuk_alexey@mail.ru</a>
+                            <button type="button" data-copy="sharuk_alexey@mail.ru" data-i18n="contacts.copy"
+                                class="copy-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--bg-muted)] hover:bg-sky-100 dark:hover:bg-sky-950 hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0 no-print">
+                                Копировать
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="surface-card p-5">
+                        <p data-i18n="contacts.locLabel" class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Местоположение</p>
+                        <p data-i18n="contacts.locValue" class="text-base font-bold">РК, г. Кокшетау</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 surface-card p-5 sm:p-6 text-left no-print">
+                    <h3 data-i18n="contacts.formTitle" class="text-lg font-bold mb-4">Отправить сообщение</h3>
+                    <form id="contact-form" class="space-y-4" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" data-i18n="contacts.nameLabel" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Ваше имя</label>
+                                <input id="sender-name" type="text" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[var(--bg-muted)] border border-[var(--border-subtle)] focus:outline-none focus:border-[var(--accent)]">
+                            </div>
+                            <div>
+                                <label for="sender-contact" data-i18n="contacts.replyLabel" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Телефон или E-mail</label>
+                                <input id="sender-contact" type="text" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[var(--bg-muted)] border border-[var(--border-subtle)] focus:outline-none focus:border-[var(--accent)]">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sender-message" data-i18n="contacts.msgLabel" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Сообщение</label>
+                            <textarea id="sender-message" rows="4" required
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[var(--bg-muted)] border border-[var(--border-subtle)] focus:outline-none focus:border-[var(--accent)]"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <button type="submit" data-i18n="contacts.submit"
+                                class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm cursor-pointer">
+                                Отправить сообщение
+                            </button>
+                            <span id="form-status" class="text-xs sm:text-sm font-medium"></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-7 flex justify-end no-print">
+                <a href="#top" class="btn-top"><span data-i18n="common.backToTop">↑ Наверх</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="py-7 section-light border-t border-[var(--border-subtle)]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center text-xs sm:text-sm text-muted">
+            <p class="font-medium">
+                <span data-i18n="footer.copyMain">Copyright © Alexey A. SHaruk. Сделано с любовью</span>
+                <span class="text-red-500 text-base leading-none mx-0.5" aria-label="любовью">&#9829;</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Полноэкранный просмотр скриншота проекта (Lightbox) -->
+    <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Просмотр скриншота"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-4 sm:p-8 backdrop-blur-xs">
+        <div id="lightbox-inner" class="relative max-w-5xl w-full max-h-[90dvh] flex flex-col items-center justify-center gap-3">
+            <button id="lightbox-close" type="button" aria-label="Закрыть"
+                class="self-end w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition-colors cursor-pointer">
+                &times;
+            </button>
+            <img id="lightbox-img" src="" alt=""
+                class="max-w-full max-h-[78dvh] object-contain rounded-xl shadow-2xl border border-white/15">
+            <p id="lightbox-caption" class="text-xs sm:text-sm font-medium text-slate-200 text-center"></p>
+        </div>
+    </div>
+
+    <!-- Тост-уведомление -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs sm:text-sm font-medium shadow-lg no-print">
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Централизованный словарь переводов для единой HTML-разметки
+            const translations = {
+                ru: {
+                    pageTitle: 'Шарук Алексей Андреевич — Специалист по информационным системам в экономике',
+                    nav: {
+                        menu: 'Меню',
+                        competencies: 'Направления',
+                        experience: 'Опыт',
+                        projects: 'Проекты',
+                        skills: 'Навыки',
+                        education: 'Образование',
+                        about: 'О себе',
+                        contacts: 'Контакты'
+                    },
+                    theme: {
+                        dark: 'Тёмная',
+                        light: 'Светлая'
+                    },
+                    snow: {
+                        on: 'Снег: вкл.',
+                        off: 'Снег: выкл.',
+                        title: 'Включить или выключить снег'
+                    },
+                    common: {
+                        backToTop: '↑ Наверх'
+                    },
+                    btn_up: '↑ Наверх',
+                    hero: {
+                        greeting: 'ПРИВЕТ, Я',
+                        firstName: 'Алексей',
+                        lastName: 'Шарук',
+                        role: 'Специалист по информационным системам в экономике',
+                        summary: 'Автоматизация учёта на платформе 1С, серверная инфраструктура, экономический анализ и прикладная разработка для повышения эффективности бизнеса.',
+                        ctaProjects: 'Смотреть проекты',
+                        ctaContact: 'Связаться со мной',
+                        ctaPrint: 'Печать / PDF',
+                        meta: '43 года • Кат. «B»',
+                        scrollDown: 'Листай ниже'
+                    },
+                    proj: {
+                        badge: 'Практические кейсы из резюме',
+                        title: 'Проекты',
+                        desc: 'Ключевые автоматизации 1С, аналитические отчёты, инфраструктурные задачи и проекты NLTechnology. Нажмите на скриншот для полноэкранного просмотра.',
+                        filterAll: 'Все проекты (12)',
+                        filterNltech: 'NLTechnology (6)',
+                        filterTrade: '1С:УТ и продажи',
+                        filterAcc: '1С:БУ и отчёты',
+                        filterInfra: 'Учёт и инфраструктура',
+                        nlBadge: 'NLTechnology',
+                        nlSlot: 'NLTechnology · Проект',
+                        externalLink: 'Открыть проект',
+                        zoomHint: 'На весь экран',
+                        openLink: 'Подробнее о проекте →',
+                        p1Tag: '1С:Управление торговлей',
+                        p1Title: 'Понедельный анализ продаж по ТА с SKU',
+                        p1Desc: 'Аналитический отчёт по динамике продаж торговых агентов в разрезе номенклатуры (SKU) и остатков на складах.',
+                        p2Tag: '1С:Управление торговлей',
+                        p2Title: 'Отчёт о продажах и остатках товара',
+                        p2Desc: 'Оперативный контроль оборачиваемости запасов, расширенный поиск и дополнительные отборы позиций в документах.',
+                        p3Tag: 'Торговый документооборот',
+                        p3Title: 'Реестр расходных ордеров и цен',
+                        p3Desc: 'Ускорение проверки расходных ордеров и автоматизированный пересчёт цен в накладных при изменении условий.',
+                        p4Tag: '1С:Бухгалтерия',
+                        p4Title: 'Автоформирование отчёта 1-ТС',
+                        p4Desc: 'Ежемесячная автоматическая сборка данных для статистической формы 1-ТС без ручного переноса цифр.',
+                        p5Tag: 'Кадровый контроль',
+                        p5Title: 'Учёт дней рождений и отпусков',
+                        p5Desc: 'Наглядный календарь отпусков и памятных дат сотрудников для планирования работы подразделений.',
+                        p6Tag: 'ИТ, ФОТ и экономика',
+                        p6Title: 'Инфраструктура, ФОТ и объекты',
+                        p6Desc: 'Администрирование серверов и сетей, сопровождение смет и 30+ строительных объектов, расчёт ФОТ на ~600 человек.'
+                    },
+                    comp: {
+                        badge: 'Ключевые компетенции',
+                        title: 'Ключевые направления работы',
+                        desc: 'Комплексный подход на стыке автоматизации учёта, серверного администрирования, экономического анализа и прикладной разработки.',
+                        c1Title: '1С и автоматизация',
+                        c1Text: 'Разработка и доработка 1С:УТ и 1С:БУ (8.3), отчёты, отборы, анализ продаж по SKU, Агент Плюс, Битрикс24.',
+                        c2Title: 'ИТ и инфраструктура',
+                        c2Text: 'Windows Server (AD, GPO, RDS), виртуализация VMware и Hyper-V, резервное копирование, сети, видеонаблюдение и радиосвязь.',
+                        c3Title: 'Экономика и АХО',
+                        c3Text: 'Экономический учёт, сметная и строительная документация, расчёт ФОТ, управление АХО, договоры, закупки, ТМЦ и инвентаризация.',
+                        c4Title: 'Разработка и графика',
+                        c4Text: 'SQL/MySQL, C#, C++, Python, PHP, HTML/CSS, 2D-графика и полиграфия, 3D-моделирование и участие в игровых проектах.'
+                    },
+                    exp: {
+                        badge: 'Карьерный путь',
+                        title: 'Опыт работы',
+                        desc: 'Хронология профессионального опыта с фильтрацией по ключевым направлениям деятельности.',
+                        filterAll: 'Весь опыт (7)',
+                        filterIt: 'ИТ и 1С',
+                        filterEcon: 'Экономика и управление',
+                        filterDesign: 'Дизайн и разработка',
+                        j1Role: 'Специалист по хозяйственному обеспечению',
+                        j1Company: 'АО «Банк Хоум Кредит»',
+                        j1Period: '10.2023 — по т.в.',
+                        j1Desc: 'Ведение документации по оплатам, учёту и хозяйственному обеспечению. Подготовка договоров и заявок на оплату. Организация текущих и капитальных ремонтных работ. Учёт, передача и выдача товарно-материальных ценностей и основных средств. Поиск поставщиков и взаимодействие с подрядными организациями. Контроль исполнения заявок и хозяйственных задач. Проведение инвентаризации. Подготовка отчётности и контроль хозяйственных процессов.',
+                        j2Role: 'Специалист по ИТ',
+                        j2Company: 'ИП Безгачева О.А., компания «Сказка»',
+                        j2Period: '06.2022 — 10.2023',
+                        j2Desc: 'Разработка и доработка функциональности 1С. Развёртывание и обслуживание серверов. Обеспечение защиты данных. Обслуживание компьютеров, периферийного оборудования и локальной сети. Анализ продаж и товарных остатков. Сопровождение торговой документации. Техническая поддержка бухгалтерии.',
+                        j2ProjectsTitle: 'Проекты 1С:',
+                        p1: '1С:УТ. Реестр расходных ордеров',
+                        p2: '1С:УТ. Отчет о продажах и остатках товара',
+                        p3: '1С:УТ. Поиск товара',
+                        p4: '1С:УТ. Пересчет цен в накладных',
+                        p5: '1С:УТ. Дополнительный отбор товара',
+                        p6: '1С:БУ. Учет дней рождений и отпусков',
+                        p7: '1С:УТ. Понедельный анализ продаж по ТА с SKU',
+                        p8: '1С:Б. Автоматическое формирование ежемесячного отчета 1-ТС',
+                        j3Role: 'Руководитель отдела',
+                        j3Company: 'ТОО «Navistar Asia»',
+                        j3Period: '09.2021 — 06.2022',
+                        j3Desc: 'Организация работы отдела и обеспечение бесперебойной деятельности предприятия. Установка и монтаж систем видеонаблюдения и радиосвязи. Развитие и совершенствование цифровой инфраструктуры. Закупка, настройка и обслуживание сетевого оборудования. Восстановление и защита данных серверных систем. Организация технических процессов и решение административных задач.',
+                        j4Role: 'Гл. экономист, сметчик',
+                        j4Company: 'ТОО АФ «Родина»',
+                        j4Period: '10.2018 — 06.2021',
+                        j4Desc: 'Экономический учёт и анализ деятельности. Ценообразование и расчёт финансовых показателей. Анализ и начисление заработной платы для коллектива численностью около 600 сотрудников. Сбор, обработка и подготовка документации для строительных проектов. Сопровождение процессов согласования, регистрации и реализации строительных объектов. Участие в сопровождении более 30 строительных объектов на различных этапах реализации.',
+                        j5Role: 'Дизайнер, разработчик',
+                        j5Company: 'NLTechnology',
+                        j5Period: 'NLTechnology',
+                        j5Desc: 'Проекты, к которым относится опыт работы в NLTechnology.',
+                        j5ProjectsTitle: 'Проекты NLTechnology:',
+                        j6Role: 'Специалист по ИТ',
+                        j6Company: 'ДБ АО «Банк Хоум Кредит»',
+                        j6Period: '12.2011 — 06.2014',
+                        j6Desc: 'Техническая поддержка и консультирование сотрудников. Обслуживание около 150 рабочих мест. Настройка и обслуживание компьютеров и периферийного оборудования. Поддержка локальной сети и сетевой инфраструктуры. Сопровождение банковского программного обеспечения. Проведение инвентаризации оборудования.',
+                        j7Role: 'Дизайнер, помощник директора',
+                        j7Company: 'ТОО «ЭкспрессПринт»',
+                        j7Period: '02.2003 — 11.2011',
+                        j7Desc: 'Разработка рекламной и полиграфической продукции. Компьютерная графика и дизайн. Ведение текущей бухгалтерской документации. Обучение сотрудников. Организация и управление деятельностью офиса.'
+                    },
+                    skills: {
+                        badge: 'Технологический стек и компетенции',
+                        title: 'Профессиональные навыки',
+                        desc: 'Практические инструменты из резюме: системное администрирование, автоматизация 1С, базы данных, программирование, веб, графика и 3D.',
+                        s1Title: 'Администрирование',
+                        s1Text: 'Ms Windows 2016 Server (ActiveDirectory, Group Policy, Remote Desktop Services, резервное копирование, виртуализация). VMware, Hyper-V.',
+                        s2Title: 'Автоматизация',
+                        s2Text: '1С:Предприятие 8.3, 1С:Управление торговлей 8.3, 1С:Бухгалтерия 8.3. Агент Плюс. Битрикс24.',
+                        s3Title: 'Базы данных',
+                        s3Text: 'MySQL, SQL.',
+                        s4Title: 'Программирование',
+                        s4Text: 'С#, C++, Python, PHP.',
+                        s5Title: 'Web',
+                        s5Text: 'HTML, CSS.',
+                        s6Title: 'Графика',
+                        s6Text: 'Corel Draw, Adobe Illustrator, Adobe Photoshop.',
+                        s7Title: 'Моделирование',
+                        s7Text: 'Autodesk 3D Max, Blender3D.',
+                        s8Title: 'Базовые',
+                        s8Text: 'Сборка ПК. Установка и настройка ОС Ms Windows. Установка и настройка прикладных приложений. Установка и подключение периферийных устройств.'
+                    },
+                    edu: {
+                        badge: 'Академическая база',
+                        title: 'Образование',
+                        e1Years: '2013 — 2015 г.',
+                        e1Degree: 'Магистр',
+                        e1Spec: 'Информатика и вычислительная техника',
+                        e1Org: 'НАЧОУ ВПО «Современная Гуманитарная Академия»',
+                        e2Years: '2000 — 2005 г.',
+                        e2Degree: 'Специалист',
+                        e2Spec: 'Информационные системы в экономике',
+                        e2Org: 'ВУЗ «Кокшетауский институт экономики и менеджмента»'
+                    },
+                    extra: {
+                        badge: 'Языки и профиль',
+                        title: 'Дополнительно',
+                        langTitle: 'Знание языков',
+                        langRu: 'Русский',
+                        langRuLvl: 'Родной',
+                        langEn: 'Английский',
+                        langEnLvl: 'А2',
+                        langKk: 'Казахский',
+                        langKkLvl: 'А1',
+                        age: 'Возраст: 43 года (1983 г.р.)',
+                        city: 'Город: РК, г. Кокшетау',
+                        driver: 'Водительское удостоверение: категория В'
+                    },
+                    contacts: {
+                        badge: 'Связь',
+                        title: 'Контактная информация',
+                        desc: 'Свяжитесь напрямую по телефону или электронной почте либо отправьте сообщение через форму.',
+                        phoneLabel: 'Мобильный телефон',
+                        emailLabel: 'Электронная почта',
+                        locLabel: 'Местоположение',
+                        locValue: 'РК, г. Кокшетау',
+                        copy: 'Копировать',
+                        copied: 'Скопировано: ',
+                        formTitle: 'Отправить сообщение',
+                        nameLabel: 'Ваше имя',
+                        replyLabel: 'Телефон или E-mail',
+                        msgLabel: 'Сообщение',
+                        submit: 'Отправить сообщение',
+                        formError: 'Пожалуйста, заполните имя, контакт и сообщение.',
+                        formSuccess: 'Сообщение подготовлено. Для прямой связи напишите на sharuk_alexey@mail.ru или позвоните +7 (705) 871-34-10.'
+                    },
+                    footer: {
+                        copyMain: '© 2026 А. Шарук. Сделано с'
+                    }
+                },
+                kk: {
+                    pageTitle: 'Шарук Алексей Андреевич — Экономикадағы ақпараттық жүйелер маманы',
+                    nav: {
+                        menu: 'Мәзір',
+                        competencies: 'Бағыттар',
+                        experience: 'Тәжірибе',
+                        projects: 'Жобалар',
+                        skills: 'Дағдылар',
+                        education: 'Білім',
+                        about: 'Өзім туралы',
+                        contacts: 'Байланыс'
+                    },
+                    theme: {
+                        dark: 'Қараңғы',
+                        light: 'Жарық'
+                    },
+                    snow: {
+                        on: 'Қар: қосулы',
+                        off: 'Қар: өшірулі',
+                        title: 'Қарды қосу немесе өшіру'
+                    },
+                    common: {
+                        backToTop: '↑ Жоғарыға'
+                    },
+                    btn_up: '↑ Жоғарыға',
+                    hero: {
+                        greeting: 'СӘЛЕМ, МЕН',
+                        firstName: 'Алексей',
+                        lastName: 'Шарук',
+                        role: 'Экономикадағы ақпараттық жүйелер маманы',
+                        summary: '1С платформасында есепті автоматтандыру, серверлік инфрақұрылым, экономикалық талдау және жұмыс тиімділігін арттыруға арналған әзірлемелер.',
+                        ctaProjects: 'Жобаларды көру',
+                        ctaContact: 'Байланысу',
+                        ctaPrint: 'Басып шығару / PDF',
+                        meta: '43 жас • «B» санаты',
+                        scrollDown: 'Төмен түсіру'
+                    },
+                    proj: {
+                        badge: 'Түйіндемедегі тәжірибелік жобалар',
+                        title: 'Жобалар',
+                        desc: '1С автоматтандыру, талдамалық есептер, инфрақұрылымдық міндеттер және NLTechnology жобалары. Толық экранда ашу үшін скриншотты басыңыз.',
+                        filterAll: 'Барлық жобалар (12)',
+                        filterNltech: 'NLTechnology (6)',
+                        filterTrade: '1С:УТ және сатылым',
+                        filterAcc: '1С:БУ және есептер',
+                        filterInfra: 'Есеп және инфрақұрылым',
+                        nlBadge: 'NLTechnology',
+                        nlSlot: 'NLTechnology · Жоба',
+                        externalLink: 'Жобаны ашу',
+                        zoomHint: 'Толық экран',
+                        openLink: 'Жоба туралы толығырақ →',
+                        p1Tag: '1С:Сауданы басқару',
+                        p1Title: 'SKU бойынша сауда агенттерінің апталық талдауы',
+                        p1Desc: 'Сауда агенттерінің сатылым серпінін номенклатура (SKU) және қойма қалдықтары бөлінісінде талдау есебі.',
+                        p2Tag: '1С:Сауданы басқару',
+                        p2Title: 'Сатылым және тауар қалдықтары есебі',
+                        p2Desc: 'Қор айналымдылығын жедел бақылау, кеңейтілген іздеу және құжаттардағы позицияларды қосымша сұрыптау.',
+                        p3Tag: 'Сауда құжат айналымы',
+                        p3Title: 'Шығыс ордерлері мен бағалар тізілімі',
+                        p3Desc: 'Шығыс ордерлерін тексеруді жеделдету және шарттар өзгерген кезде жүкқұжаттағы бағаларды қайта есептеу.',
+                        p4Tag: '1С:Бухгалтерия',
+                        p4Title: '1-ТС есебін автоматты қалыптастыру',
+                        p4Desc: '1-ТС статистикалық нысанына деректерді қолмен көшірмей ай сайын автоматты түрде жинау.',
+                        p5Tag: 'Кадрлық бақылау',
+                        p5Title: 'Туған күндер мен еңбек демалыстарын есепке алу',
+                        p5Desc: 'Бөлімшелер жұмысын жоспарлауға арналған демалыстар мен атаулы күндер күнтізбесі.',
+                        p6Tag: 'АТ, еңбекақы және экономика',
+                        p6Title: 'Инфрақұрылым, еңбекақы және нысандар',
+                        p6Desc: 'Серверлер мен желілерді әкімшілендіру, смета және 30-дан астам құрылыс нысаны, ~600 қызметкерге еңбекақы есебі.'
+                    },
+                    comp: {
+                        badge: 'Негізгі құзыреттер',
+                        title: 'Жұмыстың негізгі бағыттары',
+                        desc: 'Есепті автоматтандыру, серверлерді әкімшілендіру, экономикалық талдау және әзірлеу тоғысындағы кешенді тәсіл.',
+                        c1Title: '1С және автоматтандыру',
+                        c1Text: '1С:УТ және 1С:БУ (8.3) әзірлеу мен жетілдіру, есептер, сұрыптау, SKU бойынша сатылым талдауы, Агент Плюс, Битрикс24.',
+                        c2Title: 'АТ және инфрақұрылым',
+                        c2Text: 'Windows Server (AD, GPO, RDS), VMware және Hyper-V виртуализациясы, сақтық көшірме, желі, бейнебақылау және радио байланыс.',
+                        c3Title: 'Экономика және ШҚБ',
+                        c3Text: 'Экономикалық есеп, сметалық және құрылыс құжаттамасы, еңбекақы есебі, шаруашылық қамтамасыз ету, келісімшарттар, сатып алу, ТМҚ және түгендеу.',
+                        c4Title: 'Әзірлеу және графика',
+                        c4Text: 'SQL/MySQL, C#, C++, Python, PHP, HTML/CSS, 2D-графика және полиграфия, 3D-модельдеу және ойын жобаларына қатысу.'
+                    },
+                    exp: {
+                        badge: 'Кәсіби жол',
+                        title: 'Жұмыс тәжірибесі',
+                        desc: 'Негізгі қызмет бағыттары бойынша сүзгісі бар кәсіби тәжірибе хронологиясы.',
+                        filterAll: 'Барлық тәжірибе (7)',
+                        filterIt: 'АТ және 1С',
+                        filterEcon: 'Экономика және басқару',
+                        filterDesign: 'Дизайн және әзірлеу',
+                        j1Role: 'Шаруашылық қамтамасыз ету маманы',
+                        j1Company: '«Хоум Кредит Банк» АҚ',
+                        j1Period: '10.2023 — қазірге дейін',
+                        j1Desc: 'Төлемдер, есеп және шаруашылық қамтамасыз ету құжаттамасын жүргізу. Шарттар мен төлем өтінімдерін дайындау. Ағымдағы және күрделі жөндеу жұмыстарын ұйымдастыру. Тауарлық-материалдық құндылықтар мен негізгі құралдарды есепке алу, беру және тапсыру. Жеткізушілерді іздеу және мердігерлік ұйымдармен өзара іс-қимыл. Өтінімдер мен шаруашылық міндеттердің орындалуын бақылау. Түгендеу жүргізу. Есептілік дайындау және шаруашылық үдерістерді бақылау.',
+                        j2Role: 'АТ маманы',
+                        j2Company: 'ЖК Безгачева О.А., «Сказка» компаниясы',
+                        j2Period: '06.2022 — 10.2023',
+                        j2Desc: '1С функционалын әзірлеу және жетілдіру. Серверлерді орналастыру және қызмет көрсету. Деректер қорғауын қамтамасыз ету. Компьютерлерге, перифериялық құрылғыларға және жергілікті желіге қызмет көрсету. Сатылым мен тауар қалдықтарын талдау. Сауда құжаттамасын сүйемелдеу. Бухгалтерияға техникалық қолдау көрсету.',
+                        j2ProjectsTitle: '1С жобалары:',
+                        p1: '1С:УТ. Шығыс ордерлерінің тізілімі',
+                        p2: '1С:УТ. Сатылым және тауар қалдықтары туралы есеп',
+                        p3: '1С:УТ. Тауар іздеу',
+                        p4: '1С:УТ. Жүкқұжаттардағы бағаларды қайта есептеу',
+                        p5: '1С:УТ. Тауарды қосымша сұрыптау',
+                        p6: '1С:БУ. Туған күндер мен еңбек демалыстарын есепке алу',
+                        p7: '1С:УТ. SKU бойынша сауда агенттерінің апталық сатылым талдауы',
+                        p8: '1С:Б. 1-ТС ай сайынғы есебін автоматты қалыптастыру',
+                        j3Role: 'Бөлім басшысы',
+                        j3Company: '«Navistar Asia» ЖШС',
+                        j3Period: '09.2021 — 06.2022',
+                        j3Desc: 'Бөлім жұмысын ұйымдастыру және кәсіпорынның үздіксіз қызметін қамтамасыз ету. Бейнебақылау және радио байланыс жүйелерін орнату және монтаждау. Цифрлық инфрақұрылымды дамыту және жетілдіру. Желілік жабдықтарды сатып алу, баптау және қызмет көрсету. Серверлік жүйелердің деректерін қалпына келтіру және қорғау. Техникалық үдерістерді ұйымдастыру және әкімшілік міндеттерді шешу.',
+                        j4Role: 'Бас экономист, сметашы',
+                        j4Company: '«Родина» АФ ЖШС',
+                        j4Period: '10.2018 — 06.2021',
+                        j4Desc: 'Экономикалық есеп және қызметті талдау. Баға белгілеу және қаржылық көрсеткіштерді есептеу. Шамамен 600 қызметкерден тұратын ұжымға жалақы есептеу және талдау. Құрылыс жобаларына құжаттама жинау, өңдеу және дайындау. Құрылыс нысандарын келісу, тіркеу және іске асыру үдерістерін сүйемелдеу. Іске асырудың түрлі кезеңдеріндегі 30-дан астам құрылыс нысанын сүйемелдеуге қатысу.',
+                        j5Role: 'Дизайнер, әзірлеуші',
+                        j5Company: 'NLTechnology',
+                        j5Period: 'NLTechnology',
+                        j5Desc: 'NLTechnology тәжірибесіне қатысты жобалар.',
+                        j5ProjectsTitle: 'NLTechnology жобалары:',
+                        j6Role: 'АТ маманы',
+                        j6Company: '«Хоум Кредит Банк» ЕБ АҚ',
+                        j6Period: '12.2011 — 06.2014',
+                        j6Desc: 'Қызметкерлерге техникалық қолдау көрсету және кеңес беру. Шамамен 150 жұмыс орнына қызмет көрсету. Компьютерлер мен перифериялық жабдықтарды баптау және қызмет көрсету. Жергілікті желі мен желілік инфрақұрылымды қолдау. Банктік бағдарламалық қамтамасыз етуді сүйемелдеу. Жабдықтарды түгендеу жүргізу.',
+                        j7Role: 'Дизайнер, директор көмекшісі',
+                        j7Company: '«ЭкспрессПринт» ЖШС',
+                        j7Period: '02.2003 — 11.2011',
+                        j7Desc: 'Жарнамалық және полиграфиялық өнімдерді әзірлеу. Компьютерлік графика және дизайн. Ағымдағы бухгалтерлік құжаттаманы жүргізу. Қызметкерлерді оқыту. Кеңсе қызметін ұйымдастыру және басқару.'
+                    },
+                    skills: {
+                        badge: 'Технологиялық стек және құзыреттер',
+                        title: 'Кәсіби дағдылар',
+                        desc: 'Түйіндемедегі тәжірибелік құралдар: жүйелік әкімшілендіру, 1С автоматтандыру, дерекқорлар, бағдарламалау, веб, графика және 3D.',
+                        s1Title: 'Әкімшілендіру',
+                        s1Text: 'Ms Windows 2016 Server (ActiveDirectory, Group Policy, Remote Desktop Services, сақтық көшірме, виртуализация). VMware, Hyper-V.',
+                        s2Title: 'Автоматтандыру',
+                        s2Text: '1С:Предприятие 8.3, 1С:Управление торговлей 8.3, 1С:Бухгалтерия 8.3. Агент Плюс. Битрикс24.',
+                        s3Title: 'Дерекқорлар',
+                        s3Text: 'MySQL, SQL.',
+                        s4Title: 'Бағдарламалау',
+                        s4Text: 'С#, C++, Python, PHP.',
+                        s5Title: 'Web',
+                        s5Text: 'HTML, CSS.',
+                        s6Title: 'Графика',
+                        s6Text: 'Corel Draw, Adobe Illustrator, Adobe Photoshop.',
+                        s7Title: 'Модельдеу',
+                        s7Text: 'Autodesk 3D Max, Blender3D.',
+                        s8Title: 'Негізгі',
+                        s8Text: 'ДК құрастыру. Ms Windows ОЖ орнату және баптау. Қолданбалы бағдарламаларды орнату және баптау. Перифериялық құрылғыларды орнату және қосу.'
+                    },
+                    edu: {
+                        badge: 'Академиялық база',
+                        title: 'Білім',
+                        e1Years: '2013 — 2015 ж.',
+                        e1Degree: 'Магистр',
+                        e1Spec: 'Информатика және есептеу техникасы',
+                        e1Org: '«Қазіргі заманғы гуманитарлық академия» Жоғары кәсіптік білім беру мекемесі',
+                        e2Years: '2000 — 2005 ж.',
+                        e2Degree: 'Маман',
+                        e2Spec: 'Экономикадағы ақпараттық жүйелер',
+                        e2Org: '«Көкшетау экономика және менеджмент институты» ЖОО'
+                    },
+                    extra: {
+                        badge: 'Тілдер және профиль',
+                        title: 'Қосымша мәліметтер',
+                        langTitle: 'Тіл білуі',
+                        langRu: 'Орыс тілі',
+                        langRuLvl: 'Ана тілі',
+                        langEn: 'Ағылшын тілі',
+                        langEnLvl: 'А2',
+                        langKk: 'Қазақ тілі',
+                        langKkLvl: 'А1',
+                        age: 'Жасы: 43 жас (1983 ж.т.)',
+                        city: 'Қала: ҚР, Көкшетау қ.',
+                        driver: 'Жүргізуші куәлігі: B санаты'
+                    },
+                    contacts: {
+                        badge: 'Байланыс',
+                        title: 'Байланыс ақпараты',
+                        desc: 'Телефон немесе электрондық пошта арқылы тікелей хабарласыңыз немесе форма арқылы хабарлама жіберіңіз.',
+                        phoneLabel: 'Ұялы телефон',
+                        emailLabel: 'Электрондық пошта',
+                        locLabel: 'Орналасқан жері',
+                        locValue: 'ҚР, Көкшетау қ.',
+                        copy: 'Көшіру',
+                        copied: 'Көшірілді: ',
+                        formTitle: 'Хабарлама жіберу',
+                        nameLabel: 'Аты-жөніңіз',
+                        replyLabel: 'Телефон немесе E-mail',
+                        msgLabel: 'Хабарлама',
+                        submit: 'Хабарлама жіберу',
+                        formError: 'Атыңызды, байланыс дерегін және хабарламаны толтырыңыз.',
+                        formSuccess: 'Хабарлама дайындалды. Тікелей байланыс үшін sharuk_alexey@mail.ru поштасына жазыңыз немесе +7 (705) 871-34-10 нөміріне хабарласыңыз.'
+                    },
+                    footer: {
+                        copyMain: '© 2026 А. Шарук. Жасалған'
+                    }
+                },
+                en: {
+                    pageTitle: 'Aleksey Andreevich Sharuk — Information Systems in Economics Specialist',
+                    nav: {
+                        menu: 'Menu',
+                        competencies: 'Focus Areas',
+                        experience: 'Experience',
+                        projects: 'Projects',
+                        skills: 'Skills',
+                        education: 'Education',
+                        about: 'About',
+                        contacts: 'Contacts'
+                    },
+                    theme: {
+                        dark: 'Dark',
+                        light: 'Light'
+                    },
+                    snow: {
+                        on: 'Snow: on',
+                        off: 'Snow: off',
+                        title: 'Toggle falling snow'
+                    },
+                    common: {
+                        backToTop: '↑ Back to top'
+                    },
+                    btn_up: '↑ Back to top',
+                    hero: {
+                        greeting: 'HELLO, I AM',
+                        firstName: 'Aleksey',
+                        lastName: 'Sharuk',
+                        role: 'Information Systems in Economics Specialist',
+                        summary: '1C accounting automation, server infrastructure, economic analysis, and practical software development to improve operational efficiency.',
+                        ctaProjects: 'View projects',
+                        ctaContact: 'Contact me',
+                        ctaPrint: 'Print / PDF',
+                        meta: '43 yrs • Cat. B',
+                        scrollDown: 'Scroll down'
+                    },
+                    proj: {
+                        badge: 'Resume Case Studies',
+                        title: 'Projects',
+                        desc: 'Key 1C automations, analytical reports, infrastructure tasks, and NLTechnology projects. Click a screenshot to view full screen.',
+                        filterAll: 'All projects (12)',
+                        filterNltech: 'NLTechnology (6)',
+                        filterTrade: '1C:UT & Sales',
+                        filterAcc: '1C:BU & Reports',
+                        filterInfra: 'Operations & Infra',
+                        nlBadge: 'NLTechnology',
+                        nlSlot: 'NLTechnology · Project',
+                        externalLink: 'Open project',
+                        zoomHint: 'Full screen',
+                        openLink: 'View project details →',
+                        p1Tag: '1C:Trade Management',
+                        p1Title: 'Weekly sales analysis by sales rep & SKU',
+                        p1Desc: 'Analytical report tracking sales rep performance by SKU item and warehouse stock balances.',
+                        p2Tag: '1C:Trade Management',
+                        p2Title: 'Sales and stock balance report',
+                        p2Desc: 'Fast inventory turnover tracking, enhanced item search, and custom filtering in trade documents.',
+                        p3Tag: 'Trade Document Flow',
+                        p3Title: 'Expense orders register & price updates',
+                        p3Desc: 'Faster verification of expense orders and automated price recalculation in invoices when terms change.',
+                        p4Tag: '1C:Accounting',
+                        p4Title: 'Automated 1-TS monthly report',
+                        p4Desc: 'Monthly automated data compilation for statistical form 1-TS without manual number re-entry.',
+                        p5Tag: 'HR Tracking',
+                        p5Title: 'Birthdays and vacation tracking',
+                        p5Desc: 'Clear schedule of employee vacations and key dates for department planning.',
+                        p6Tag: 'IT, Payroll & Economics',
+                        p6Title: 'Infrastructure, payroll & sites',
+                        p6Desc: 'Server and network administration, cost estimates and 30+ construction sites, payroll for ~600 staff.'
+                    },
+                    comp: {
+                        badge: 'Core Competencies',
+                        title: 'Key Areas of Expertise',
+                        desc: 'A practical approach at the intersection of accounting automation, server administration, economic analysis, and software development.',
+                        c1Title: '1C & Automation',
+                        c1Text: '1C:Trade Management and 1C:Accounting (8.3) development and customization, reports, filtering, SKU sales analysis, Agent Plus, Bitrix24.',
+                        c2Title: 'IT & Infrastructure',
+                        c2Text: 'Windows Server (AD, GPO, RDS), VMware and Hyper-V virtualization, backups, networking, video surveillance, and radio communications.',
+                        c3Title: 'Economics & Facilities',
+                        c3Text: 'Economic accounting, cost estimates and construction docs, payroll calculation, facilities operations, contracts, procurement, inventory.',
+                        c4Title: 'Development & Graphics',
+                        c4Text: 'SQL/MySQL, C#, C++, Python, PHP, HTML/CSS, 2D graphics and print production, 3D modeling, and game development projects.'
+                    },
+                    exp: {
+                        badge: 'Career Timeline',
+                        title: 'Work Experience',
+                        desc: 'Chronological work history with filtering by core domains.',
+                        filterAll: 'All experience (7)',
+                        filterIt: 'IT & 1C',
+                        filterEcon: 'Economics & Management',
+                        filterDesign: 'Design & Development',
+                        j1Role: 'Facilities & Operations Specialist',
+                        j1Company: 'Home Credit Bank JSC',
+                        j1Period: '10.2023 — Present',
+                        j1Desc: 'Maintaining payment, accounting, and facilities documentation. Preparing contracts and payment requests. Organizing routine and capital repair works. Accounting, transfer, and issuance of inventory and fixed assets. Sourcing suppliers and coordinating with contractors. Tracking requests and operational tasks. Conducting inventory audits. Preparing reports and overseeing facility workflows.',
+                        j2Role: 'IT Specialist',
+                        j2Company: 'IE Bezgacheva O.A., "Skazka" Company',
+                        j2Period: '06.2022 — 10.2023',
+                        j2Desc: 'Developing and customizing 1C functionality. Deploying and maintaining servers. Ensuring data protection. Supporting PCs, peripherals, and local networks. Analyzing sales and stock balances. Supporting trade documentation. Providing technical support to accounting.',
+                        j2ProjectsTitle: '1C Projects:',
+                        p1: '1C:UT. Expense order register',
+                        p2: '1C:UT. Sales and stock balance report',
+                        p3: '1C:UT. Product search',
+                        p4: '1C:UT. Price recalculation in invoices',
+                        p5: '1C:UT. Additional product filtering',
+                        p6: '1C:BU. Birthdays and vacation tracking',
+                        p7: '1C:UT. Weekly sales analysis by sales rep and SKU',
+                        p8: '1C:B. Automated monthly 1-TS report generation',
+                        j3Role: 'Department Head',
+                        j3Company: 'LLP "Navistar Asia"',
+                        j3Period: '09.2021 — 06.2022',
+                        j3Desc: 'Organizing department operations and ensuring uninterrupted company activity. Installing and mounting video surveillance and radio systems. Developing and improving digital infrastructure. Purchasing, configuring, and maintaining network equipment. Recovering and protecting server data. Organizing technical processes and solving administrative tasks.',
+                        j4Role: 'Chief Economist, Estimator',
+                        j4Company: 'LLP AF "Rodina"',
+                        j4Period: '10.2018 — 06.2021',
+                        j4Desc: 'Economic accounting and operational analysis. Pricing and calculating financial indicators. Payroll analysis and calculation for around 600 employees. Collecting, processing, and preparing construction project documentation. Supporting approval, registration, and execution of construction sites. Participating in over 30 construction projects across various stages.',
+                        j5Role: 'Designer, Developer',
+                        j5Company: 'NLTechnology',
+                        j5Period: 'NLTechnology',
+                        j5Desc: 'Projects associated with experience at NLTechnology.',
+                        j5ProjectsTitle: 'NLTechnology Projects:',
+                        j6Role: 'IT Specialist',
+                        j6Company: 'SB JSC "Home Credit Bank"',
+                        j6Period: '12.2011 — 06.2014',
+                        j6Desc: 'Technical support and user consulting. Supporting around 150 workstations. Configuring and maintaining PCs and peripherals. Supporting LAN and network infrastructure. Maintaining banking software. Conducting equipment inventory.',
+                        j7Role: 'Designer, Assistant to Director',
+                        j7Company: 'LLP "Express Print"',
+                        j7Period: '02.2003 — 11.2011',
+                        j7Desc: 'Developing advertising and print materials. Computer graphics and design. Maintaining current accounting documentation. Training staff. Organizing and managing office operations.'
+                    },
+                    skills: {
+                        badge: 'Tech Stack & Competencies',
+                        title: 'Professional Skills',
+                        desc: 'Practical tools from the resume: system administration, 1C automation, databases, programming, web, graphics, and 3D.',
+                        s1Title: 'Administration',
+                        s1Text: 'MS Windows 2016 Server (Active Directory, Group Policy, Remote Desktop Services, backup, virtualization). VMware, Hyper-V.',
+                        s2Title: 'Automation',
+                        s2Text: '1C:Enterprise 8.3, 1C:Trade Management 8.3, 1C:Accounting 8.3. Agent Plus. Bitrix24.',
+                        s3Title: 'Databases',
+                        s3Text: 'MySQL, SQL.',
+                        s4Title: 'Programming',
+                        s4Text: 'C#, C++, Python, PHP.',
+                        s5Title: 'Web',
+                        s5Text: 'HTML, CSS.',
+                        s6Title: 'Graphics',
+                        s6Text: 'CorelDRAW, Adobe Illustrator, Adobe Photoshop.',
+                        s7Title: '3D Modeling',
+                        s7Text: 'Autodesk 3ds Max, Blender 3D.',
+                        s8Title: 'Fundamentals',
+                        s8Text: 'PC assembly. MS Windows OS installation and setup. Application software setup. Peripheral installation and connection.'
+                    },
+                    edu: {
+                        badge: 'Academic Background',
+                        title: 'Education',
+                        e1Years: '2013 — 2015',
+                        e1Degree: 'Master',
+                        e1Spec: 'Informatics and Computer Engineering',
+                        e1Org: 'Modern Humanitarian Academy',
+                        e2Years: '2000 — 2005',
+                        e2Degree: 'Specialist',
+                        e2Spec: 'Information Systems in Economics',
+                        e2Org: 'Kokshetau Institute of Economics and Management'
+                    },
+                    extra: {
+                        badge: 'Languages & Profile',
+                        title: 'Additional Info',
+                        langTitle: 'Languages',
+                        langRu: 'Russian',
+                        langRuLvl: 'Native',
+                        langEn: 'English',
+                        langEnLvl: 'A2',
+                        langKk: 'Kazakh',
+                        langKkLvl: 'A1',
+                        age: 'Age: 43 (born 1983)',
+                        city: 'Location: Kokshetau, Kazakhstan',
+                        driver: 'Driving license: Category B'
+                    },
+                    contacts: {
+                        badge: 'Get in Touch',
+                        title: 'Contact Information',
+                        desc: 'Reach out directly by phone or email, or send a message using the form below.',
+                        phoneLabel: 'Mobile Phone',
+                        emailLabel: 'Email',
+                        locLabel: 'Location',
+                        locValue: 'Kokshetau, Kazakhstan',
+                        copy: 'Copy',
+                        copied: 'Copied: ',
+                        formTitle: 'Send a Message',
+                        nameLabel: 'Your Name',
+                        replyLabel: 'Phone or Email',
+                        msgLabel: 'Message',
+                        submit: 'Send Message',
+                        formError: 'Please fill in your name, contact info, and message.',
+                        formSuccess: 'Message prepared. For direct contact, email sharuk_alexey@mail.ru or call +7 (705) 871-34-10.'
+                    },
+                    footer: {
+                        copyMain: '© 2026 A. Sharuk. Made with'
+                    }
+                }
+            };
+
+            let currentLang = 'ru';
+            try {
+                const savedLang = localStorage.getItem('sharuk_lang');
+                if (savedLang && translations[savedLang]) {
+                    currentLang = savedLang;
+                }
+            } catch (e) {
+                currentLang = 'ru';
+            }
+
+            function getTranslation(lang, keyPath) {
+                const parts = keyPath.split('.');
+                let node = translations[lang];
+                for (let i = 0; i < parts.length; i += 1) {
+                    if (!node || typeof node !== 'object') return null;
+                    node = node[parts[i]];
+                }
+                return typeof node === 'string' ? node : null;
+            }
+
+            function applyLanguage(lang) {
+                if (!translations[lang]) return;
+                currentLang = lang;
+                document.documentElement.lang = lang === 'kk' ? 'kk' : (lang === 'en' ? 'en' : 'ru');
+                document.title = translations[lang].pageTitle;
+
+                try {
+                    localStorage.setItem('sharuk_lang', lang);
+                } catch (e) {}
+
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n');
+                    const value = getTranslation(lang, key);
+                    if (value !== null) {
+                        el.textContent = value;
+                    }
+                });
+
+                document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                    const isActive = btn.getAttribute('data-lang-btn') === lang;
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                    btn.className = 'lang-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-xs font-semibold transition-colors cursor-pointer ' +
+                        (isActive
+                            ? 'bg-[#2563eb] text-white shadow-sm'
+                            : 'bg-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white');
+                });
+
+                syncThemeLabel();
+                if (typeof syncSnowToggleUI === 'function') {
+                    syncSnowToggleUI();
+                }
+            }
+
+            // Управление состоянием переключателя снега (сохранение в localStorage: 'portfolio_snow')
+            let snowEnabled = true;
+            try {
+                const savedSnow = localStorage.getItem('portfolio_snow');
+                if (savedSnow === 'false') {
+                    snowEnabled = false;
+                } else if (savedSnow === 'true') {
+                    snowEnabled = true;
+                }
+            } catch (e) {
+                snowEnabled = true;
+            }
+
+            const snowCanvas = document.getElementById('snow');
+            const snowToggleBtns = document.querySelectorAll('.snow-toggle-btn');
+            let snowRafId = 0;
+            let startSnowAnimation = null;
+            let stopSnowAnimation = null;
+
+            function syncSnowToggleUI() {
+                const dict = translations[currentLang].snow;
+                const stateTitle = snowEnabled ? dict.on : dict.off;
+
+                snowToggleBtns.forEach(function (btn) {
+                    btn.setAttribute('aria-pressed', snowEnabled ? 'true' : 'false');
+                    btn.setAttribute('aria-label', stateTitle);
+                    btn.setAttribute('title', stateTitle);
+
+                    btn.className = 'snow-toggle-btn w-9 h-9 inline-flex items-center justify-center p-0 shrink-0 leading-none rounded-lg text-sm font-medium border transition-colors cursor-pointer ' +
+                        (snowEnabled
+                            ? 'border-[#0284c7] bg-[#0284c7] text-white'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-muted)] text-[var(--text-secondary)] hover:border-[var(--accent)]');
+                });
+            }
+
+            function setSnowEnabled(enabled) {
+                snowEnabled = Boolean(enabled);
+                try {
+                    localStorage.setItem('portfolio_snow', snowEnabled ? 'true' : 'false');
+                } catch (e) {}
+                syncSnowToggleUI();
+
+                if (snowEnabled) {
+                    if (typeof startSnowAnimation === 'function') {
+                        startSnowAnimation();
+                    }
+                } else if (typeof stopSnowAnimation === 'function') {
+                    stopSnowAnimation();
+                }
+            }
+
+            snowToggleBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    setSnowEnabled(!snowEnabled);
+                });
+            });
+
+            // Мобильное меню и переключатель языков
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOpenIcon = document.getElementById('menu-icon-open');
+            const menuCloseIcon = document.getElementById('menu-icon-close');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden', !isHidden);
+                    mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+                    if (menuOpenIcon) menuOpenIcon.classList.toggle('hidden', isHidden);
+                    if (menuCloseIcon) menuCloseIcon.classList.toggle('hidden', !isHidden);
+                });
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const lang = btn.getAttribute('data-lang-btn');
+                    if (lang) {
+                        applyLanguage(lang);
+                    }
+                });
+            });
+
+            // Переключение светлой и тёмной темы
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeTriggers = document.querySelectorAll('#theme-toggle, [data-theme-trigger]');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            const themeLabel = document.getElementById('theme-label');
+
+            function syncThemeLabel() {
+                const isDark = htmlEl.classList.contains('dark');
+                const themeTitle = isDark
+                    ? translations[currentLang].theme.light
+                    : translations[currentLang].theme.dark;
+                if (sunIcon) sunIcon.classList.toggle('hidden', !isDark);
+                if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
+                document.querySelectorAll('.theme-sun-icon').forEach(function (el) {
+                    el.classList.toggle('hidden', !isDark);
+                });
+                document.querySelectorAll('.theme-moon-icon').forEach(function (el) {
+                    el.classList.toggle('hidden', isDark);
+                });
+                themeTriggers.forEach(function (btn) {
+                    btn.setAttribute('aria-label', themeTitle);
+                    btn.setAttribute('title', themeTitle);
+                });
+                if (themeLabel) {
+                    themeLabel.textContent = themeTitle;
+                }
+            }
+
+            function setTheme(isDark) {
+                htmlEl.classList.toggle('dark', isDark);
+                htmlEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
+                try {
+                    localStorage.setItem('sharuk_theme', isDark ? 'dark' : 'light');
+                } catch (e) {}
+                syncThemeLabel();
+            }
+
+            try {
+                const savedTheme = localStorage.getItem('sharuk_theme');
+                if (savedTheme === 'dark') {
+                    setTheme(true);
+                } else if (savedTheme === 'light') {
+                    setTheme(false);
+                } else {
+                    setTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                }
+            } catch (e) {
+                setTheme(false);
+            }
+
+            themeTriggers.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    setTheme(!htmlEl.classList.contains('dark'));
+                });
+            });
+            // Фильтрация опыта работы и точная привязка линии таймлайна к центрам первого и последнего маркеров
+            const filterBtns = document.querySelectorAll('.exp-filter');
+            const expItems = document.querySelectorAll('.exp-item');
+            const timelineContainer = document.getElementById('experience-timeline');
+            const timelineLine = document.getElementById('experience-timeline-line');
+
+            function updateExperienceTimeline() {
+                if (!timelineContainer || !timelineLine) return;
+                const visibleMarkers = [];
+                expItems.forEach(function (item) {
+                    if (!item.classList.contains('hidden')) {
+                        const marker = item.querySelector('.exp-marker');
+                        if (marker) visibleMarkers.push(marker);
+                    }
+                });
+
+                if (visibleMarkers.length < 2) {
+                    timelineLine.style.display = 'none';
+                    return;
+                }
+
+                const containerRect = timelineContainer.getBoundingClientRect();
+                const firstRect = visibleMarkers[0].getBoundingClientRect();
+                const lastRect = visibleMarkers[visibleMarkers.length - 1].getBoundingClientRect();
+
+                const startY = (firstRect.top - containerRect.top) + (firstRect.height / 2);
+                const endY = (lastRect.top - containerRect.top) + (lastRect.height / 2);
+                const centerX = (firstRect.left - containerRect.left) + (firstRect.width / 2) - 1;
+
+                timelineLine.style.display = 'block';
+                timelineLine.style.left = Math.round(centerX) + 'px';
+                timelineLine.style.top = Math.round(startY) + 'px';
+                timelineLine.style.height = Math.max(0, Math.round(endY - startY)) + 'px';
+            }
+
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const filter = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(function (b) {
+                        const active = b === btn;
+                        b.classList.toggle('active', active);
+                        b.className = 'exp-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ' +
+                            (active
+                                ? 'active bg-[#0284c7] text-white'
+                                : 'border border-[var(--border-subtle)] bg-[var(--bg-muted)] hover:border-[var(--accent)]');
+                    });
+
+                    expItems.forEach(function (item) {
+                        const cats = (item.getAttribute('data-category') || '').split(' ');
+                        const show = filter === 'all' || cats.indexOf(filter) !== -1;
+                        item.classList.toggle('hidden', !show);
+                    });
+
+                    updateExperienceTimeline();
+                });
+            });
+
+            window.addEventListener('resize', updateExperienceTimeline, { passive: true });
+            updateExperienceTimeline();
+
+            // Фильтрация проектов
+            const projFilterBtns = document.querySelectorAll('.proj-filter');
+            const projItems = document.querySelectorAll('.proj-item');
+
+            projFilterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const filter = btn.getAttribute('data-proj-filter');
+
+                    projFilterBtns.forEach(function (b) {
+                        const active = b === btn;
+                        b.classList.toggle('active', active);
+                        b.className = 'proj-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ' +
+                            (active
+                                ? 'active bg-[#0284c7] text-white'
+                                : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)]');
+                    });
+
+                    projItems.forEach(function (item) {
+                        const cat = item.getAttribute('data-proj-cat') || '';
+                        const show = filter === 'all' || cat === filter;
+                        item.classList.toggle('hidden', !show);
+                    });
+                });
+            });
+
+            // Полноэкранный просмотр скриншота (Lightbox)
+            const lightboxModal = document.getElementById('lightbox-modal');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            function openLightbox(src, caption) {
+                if (!lightboxModal || !lightboxImg) return;
+                lightboxImg.src = src;
+                lightboxImg.alt = caption || '';
+                if (lightboxCaption) {
+                    lightboxCaption.textContent = caption || '';
+                }
+                lightboxModal.classList.remove('hidden');
+                lightboxModal.classList.add('flex');
+            }
+
+            function closeLightbox() {
+                if (!lightboxModal) return;
+                lightboxModal.classList.add('hidden');
+                lightboxModal.classList.remove('flex');
+                if (lightboxImg) {
+                    lightboxImg.src = '';
+                }
+            }
+
+            document.querySelectorAll('[data-lightbox-src]').forEach(function (trigger) {
+                trigger.addEventListener('click', function () {
+                    const src = trigger.getAttribute('data-lightbox-src');
+                    const caption = trigger.getAttribute('data-lightbox-caption') || '';
+                    if (src) {
+                        openLightbox(src, caption);
+                    }
+                });
+            });
+
+            if (lightboxClose) {
+                lightboxClose.addEventListener('click', closeLightbox);
+            }
+
+            if (lightboxModal) {
+                lightboxModal.addEventListener('click', function (event) {
+                    if (event.target === lightboxModal || event.target.id === 'lightbox-inner') {
+                        closeLightbox();
+                    }
+                });
+            }
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+
+            // Тост и копирование контактов
+            const toastEl = document.getElementById('toast');
+            let toastTimer = null;
+
+            function showToast(message) {
+                if (!toastEl) return;
+                toastEl.textContent = message;
+                toastEl.classList.remove('opacity-0', 'translate-y-2');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                    toastEl.classList.add('opacity-0', 'translate-y-2');
+                }, 2400);
+            }
+
+            document.querySelectorAll('.copy-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const value = btn.getAttribute('data-copy') || '';
+                    if (!value) return;
+
+                    let copied = false;
+                    try {
+                        const temp = document.createElement('textarea');
+                        temp.value = value;
+                        temp.setAttribute('readonly', '');
+                        temp.style.position = 'fixed';
+                        temp.style.left = '-9999px';
+                        document.body.appendChild(temp);
+                        temp.select();
+                        copied = document.execCommand('copy');
+                        document.body.removeChild(temp);
+                    } catch (e) {
+                        copied = false;
+                    }
+
+                    if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(value).catch(function () {});
+                    }
+                    showToast(translations[currentLang].contacts.copied + value);
+                });
+            });
+
+            // Форма обратной связи
+            const form = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+
+            if (form && formStatus) {
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const nameVal = (document.getElementById('sender-name').value || '').trim();
+                    const contactVal = (document.getElementById('sender-contact').value || '').trim();
+                    const msgVal = (document.getElementById('sender-message').value || '').trim();
+
+                    if (!nameVal || !contactVal || !msgVal) {
+                        formStatus.textContent = translations[currentLang].contacts.formError;
+                        formStatus.className = 'text-xs sm:text-sm font-medium text-rose-600 dark:text-rose-400';
+                        return;
+                    }
+
+                    formStatus.textContent = translations[currentLang].contacts.formSuccess;
+                    formStatus.className = 'text-xs sm:text-sm font-medium text-emerald-600 dark:text-emerald-400';
+                    form.reset();
+                });
+            }
+            // Применяем выбранный язык при загрузке и обновляем таймлайн
+            applyLanguage(currentLang);
+            requestAnimationFrame(updateExperienceTimeline);
+
+            // Плавный отключаемый падающий снег на #snow с адаптацией под светлую и тёмную темы
+            if (snowCanvas && snowCanvas.getContext) {
+                const ctx = snowCanvas.getContext('2d');
+                let width = 0;
+                let height = 0;
+                let flakes = [];
+                const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                function resizeSnow() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    snowCanvas.width = Math.floor(width * dpr);
+                    snowCanvas.height = Math.floor(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                    const baseCount = width < 640 ? 48 : 88;
+                    const targetCount = reduceMotion ? Math.floor(baseCount * 0.45) : baseCount;
+
+                    if (flakes.length < targetCount) {
+                        while (flakes.length < targetCount) {
+                            flakes.push(createFlake(true));
+                        }
+                    } else if (flakes.length > targetCount) {
+                        flakes.length = targetCount;
+                    }
+                }
+
+                function createFlake(randomY) {
+                    const speedFactor = reduceMotion ? 0.45 : 1;
+                    return {
+                        x: Math.random() * (width || window.innerWidth),
+                        y: randomY ? Math.random() * (height || window.innerHeight) : -10,
+                        r: 1.5 + Math.random() * 2.5,
+                        vy: (0.45 + Math.random() * 0.95) * speedFactor,
+                        vx: (Math.random() - 0.5) * 0.35 * speedFactor,
+                        phase: Math.random() * Math.PI * 2,
+                        sway: 0.25 + Math.random() * 0.45,
+                        alpha: 0.45 + Math.random() * 0.45
+                    };
+                }
+
+                function renderSnow() {
+                    if (!snowEnabled) {
+                        snowRafId = 0;
+                        return;
+                    }
+                    ctx.clearRect(0, 0, width, height);
+                    const isDark = htmlEl.classList.contains('dark');
+
+                    for (let i = 0; i < flakes.length; i += 1) {
+                        const f = flakes[i];
+                        f.phase += 0.015;
+                        f.y += f.vy;
+                        f.x += f.vx + Math.sin(f.phase) * f.sway * 0.35;
+
+                        if (f.y - f.r > height) {
+                            flakes[i] = createFlake(false);
+                            continue;
+                        }
+                        if (f.x + f.r < 0) f.x = width + f.r;
+                        if (f.x - f.r > width) f.x = -f.r;
+
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        if (isDark) {
+                            ctx.fillStyle = 'rgba(241, 245, 249, ' + f.alpha.toFixed(2) + ')';
+                        } else {
+                            ctx.fillStyle = 'rgba(14, 165, 233, ' + (f.alpha * 0.65).toFixed(2) + ')';
+                        }
+                        ctx.fill();
+                    }
+
+                    snowRafId = requestAnimationFrame(renderSnow);
+                }
+
+                startSnowAnimation = function () {
+                    snowCanvas.style.display = 'block';
+                    resizeSnow();
+                    if (!snowRafId) {
+                        snowRafId = requestAnimationFrame(renderSnow);
+                    }
+                };
+
+                stopSnowAnimation = function () {
+                    if (snowRafId) {
+                        cancelAnimationFrame(snowRafId);
+                        snowRafId = 0;
+                    }
+                    ctx.clearRect(0, 0, width, height);
+                    snowCanvas.style.display = 'none';
+                };
+
+                window.addEventListener('resize', function () {
+                    if (snowEnabled) {
+                        resizeSnow();
+                    }
+                }, { passive: true });
+
+                syncSnowToggleUI();
+                if (snowEnabled) {
+                    startSnowAnimation();
+                } else {
+                    stopSnowAnimation();
+                }
+            }
+        })();
+    </script>
+<script>
+(function(){
+ var raf=0;
+ var OFFSET=8;                // отступ сверху в пикселях
+ var MIN=600, MAX=1100;       // длительность анимации в мс, зависит от расстояния
+ var SPEED=2.2;               // чем больше, тем быстрее (пиксели на мс)
+ var NAV_KEYS={
+  ArrowUp:1, ArrowDown:1, PageUp:1, PageDown:1,
+  Home:1, End:1, ' ':1, Spacebar:1
+ };
+
+ function stop(){
+  if(raf){
+   cancelAnimationFrame(raf);
+   raf=0;
+  }
+ }
+
+ function getScrollTop(){
+  return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+ }
+
+ function setScrollTop(val){
+  document.documentElement.style.scrollBehavior='auto';
+  document.body.style.scrollBehavior='auto';
+  window.scrollTo(0, val);
+  document.documentElement.scrollTop=val;
+  document.body.scrollTop=val;
+ }
+
+ // Плавное движение к позиции y независимо от prefers-reduced-motion
+ function go(y){
+  stop();
+  var s=getScrollTop();
+  var docHeight=Math.max(
+   document.body.scrollHeight,
+   document.documentElement.scrollHeight,
+   document.body.offsetHeight,
+   document.documentElement.offsetHeight
+  );
+  var maxScroll=Math.max(0, docHeight - window.innerHeight);
+  var target=Math.max(0, Math.min(y, maxScroll));
+  var dist=target-s, t0=null;
+  if(Math.abs(dist)<1){
+   setScrollTop(target);
+   return;
+  }
+  var dur=Math.min(MAX,Math.max(MIN,Math.abs(dist)/SPEED));
+  function step(t){
+   if(t0===null) t0=t;
+   var p=Math.min((t-t0)/dur,1);
+   // easeInOutCubic: мягкий разгон, быстрая середина, плавное торможение
+   var e=p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+   setScrollTop(Math.round(s+dist*e));
+   if(p<1){
+    raf=requestAnimationFrame(step);
+   }else{
+    raf=0;
+   }
+  }
+  raf=requestAnimationFrame(step);
+ }
+
+ // Перехватываем клики по всем ссылкам вида href="#..."
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a) return;
+  var id=a.getAttribute('href');
+  if(!id || id==='#') return;
+  var el=id==='#top' ? document.body : document.querySelector(id);
+  if(!el) return;
+  e.preventDefault();
+  var mobileMenu=document.getElementById('mobile-menu');
+  var mobileBtn=document.getElementById('mobile-menu-btn');
+  var menuOpenIcon=document.getElementById('menu-icon-open');
+  var menuCloseIcon=document.getElementById('menu-icon-close');
+  if(mobileMenu && !mobileMenu.classList.contains('hidden')){
+   mobileMenu.classList.add('hidden');
+   if(mobileBtn) mobileBtn.setAttribute('aria-expanded','false');
+   if(menuOpenIcon) menuOpenIcon.classList.remove('hidden');
+   if(menuCloseIcon) menuCloseIcon.classList.add('hidden');
+  }
+  if(window.history && window.history.replaceState){
+   try{ window.history.replaceState(null,'',id); }catch(err){}
+  }
+  var topPos=id==='#top' ? 0 : el.getBoundingClientRect().top+getScrollTop()-OFFSET;
+  go(topPos);
+ }, true);
+
+ // Немедленная остановка анимации при вмешательстве пользователя
+ window.addEventListener('wheel', stop, {passive:true});
+ window.addEventListener('touchstart', stop, {passive:true});
+ window.addEventListener('keydown', function(e){
+  if(NAV_KEYS[e.key]){
+   stop();
+  }
+ }, {passive:true});
+})();
+</script>
+</body>
+</html>
